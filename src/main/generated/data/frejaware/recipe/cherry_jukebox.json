@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:cherry_planks",
+    "J": "minecraft:jukebox"
+  },
+  "pattern": [
+    "CCC",
+    "CJC",
+    "CCC"
+  ],
+  "result": {
+    "id": "frejaware:cherry_jukebox"
+  }
+}

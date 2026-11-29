@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
-import se.frejaware.Entities.Custom.FGolem;
+import se.frejaware.Entities.Custom.Golem.FGolem;
 import se.frejaware.client.Model.FModelLayers;
 
 public class FGolemRenderer extends MobRenderer<FGolem, FGolemRenderState, FGolemModel> {

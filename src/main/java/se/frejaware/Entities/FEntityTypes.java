@@ -6,15 +6,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Enderman;
-import net.minecraft.world.entity.monster.spider.Spider;
-import net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.item.Item;
 import se.frejaware.Entities.Custom.*;
+import se.frejaware.Entities.Custom.Arctic.*;
+import se.frejaware.Entities.Custom.Golem.FGolem;
 import se.frejaware.Items.FItems;
 
 import java.util.function.Supplier;

@@ -12,13 +12,11 @@ import se.frejaware.client.Model.Cod.CodVariants;
 
 @Mixin(CodRenderer.class)
 public abstract class CodRendererMixin {
-	@Inject(method = "getTextureLocation(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)Lnet/minecraft/resources/Identifier;",
-			at = @At("HEAD"), cancellable = true)
-	private void frejaware$texture(
-			LivingEntityRenderState state, CallbackInfoReturnable<Identifier> cir) {
+	@Inject(method = "getTextureLocation(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)Lnet/minecraft/resources/Identifier;", at = @At("HEAD"), cancellable = true)
+	private void frejaware$texture(LivingEntityRenderState state, CallbackInfoReturnable<Identifier> callbackInfoReturnable) {
 		Identifier tex = CodVariants.texture(((CodVariantHolder) state).frejaware$getVariant());
 		if (tex != null) {
-			cir.setReturnValue(tex);
+			callbackInfoReturnable.setReturnValue(tex);
 		}
 	}
 }

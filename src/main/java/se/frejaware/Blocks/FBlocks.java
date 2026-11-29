@@ -5,7 +5,6 @@ import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockItemId;
-import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ColorRGBA;
@@ -21,7 +20,20 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
 import se.frejaware.Blocks.Custom.*;
+import se.frejaware.Blocks.Custom.Aquamarine.FAquamarineBlock;
+import se.frejaware.Blocks.Custom.Aquamarine.FAquamarineClusterBlock;
+import se.frejaware.Blocks.Custom.Aquamarine.FBuddingAquamarineBlock;
+import se.frejaware.Blocks.Custom.Golem.FGolemHeadItem;
+import se.frejaware.Blocks.Custom.Golem.FSkullBlock;
+import se.frejaware.Blocks.Custom.Golem.FWallSkullBlock;
+import se.frejaware.Blocks.Custom.IceAndSnow.FHalfTransparentBlockSlabBlock;
+import se.frejaware.Blocks.Custom.IceAndSnow.FHalfTransparentBlockStairBlock;
+import se.frejaware.Blocks.Custom.IceAndSnow.FIceSlabBlock;
+import se.frejaware.Blocks.Custom.IceAndSnow.FIceStairBlock;
+import se.frejaware.Blocks.Custom.IronBell.FIronBellBlock;
+import se.frejaware.Blocks.Custom.Plants.*;
 import se.frejaware.Shared.FParticles;
+import se.frejaware.WorldGen.Features.FTrees;
 
 import java.util.function.Function;
 
@@ -41,6 +53,17 @@ public class FBlocks {
 					.sound(SoundType.ANVIL)
 					.pushReaction(PushReaction.POPPED)
 	);
+	public static final Block CHERRY_JUKEBOX = registerBlockItem(
+			FBlockItemIds.CHERRY_JUKEBOX,
+			FJukeboxBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.COLOR_PINK)
+					.instrument(NoteBlockInstrument.BASS)
+					.strength(2.0F, 6.0F)
+					.sound(SoundType.WOOD)
+					.ignitedByLava()
+	);
+
 	public static final Block PEACH_SEASHELL = registerBlockItem(
 			FBlockItemIds.PEACH_SEASHELL,
 			FSeashellBlock::new,
@@ -109,19 +132,19 @@ public class FBlocks {
 					.sound(SoundType.SAND));
 	public static final Block YELLOW_SAND = registerBlockItem(FBlockItemIds.YELLOW_SAND, p -> new SandBlock(new ColorRGBA(13746559), p),
 			BlockBehaviour.Properties.of()
-					.mapColor(MapColor.SAND)
+					.mapColor(MapColor.COLOR_YELLOW)
 					.instrument(NoteBlockInstrument.SNARE)
 					.strength(0.5F)
 					.sound(SoundType.SAND));
 	public static final Block GRAY_SAND = registerBlockItem(FBlockItemIds.GRAY_SAND, p -> new SandBlock(new ColorRGBA(11842214), p),
 			BlockBehaviour.Properties.of()
-					.mapColor(MapColor.SAND)
+					.mapColor(MapColor.CLAY)
 					.instrument(NoteBlockInstrument.SNARE)
 					.strength(0.5F)
 					.sound(SoundType.SAND));
 	public static final Block PINK_SAND = registerBlockItem(FBlockItemIds.PINK_SAND, p -> new SandBlock(new ColorRGBA(11704473), p),
 			BlockBehaviour.Properties.of()
-					.mapColor(MapColor.SAND)
+					.mapColor(MapColor.COLOR_PINK)
 					.instrument(NoteBlockInstrument.SNARE)
 					.strength(0.5F)
 					.sound(SoundType.SAND));
@@ -135,7 +158,12 @@ public class FBlocks {
 					.requiresCorrectToolForDrops());
 	public static final Block BUDDING_AQUAMARINE = registerBlockItem(FBlockItemIds.BUDDING_AQUAMARINE, FBuddingAquamarineBlock::new,
 			BlockBehaviour.Properties.of()
-					.mapColor(MapColor.COLOR_LIGHT_BLUE).randomTicks().strength(1.5F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops().pushReaction(PushReaction.POPPED));
+					.mapColor(MapColor.COLOR_LIGHT_BLUE)
+					.randomTicks()
+					.strength(1.5F)
+					.sound(SoundType.AMETHYST)
+					.requiresCorrectToolForDrops()
+					.pushReaction(PushReaction.POPPED));
 	public static final Block AQUAMARINE_CLUSTER = registerBlockItem(FBlockItemIds.AQUAMARINE_CLUSTER, p -> new FAquamarineClusterBlock(7.0F, 10.0F, p),
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_LIGHT_BLUE)
@@ -440,6 +468,54 @@ public class FBlocks {
 			p -> new FlowerPotBlock(YELLOW_CARNATION, p),
 			Blocks.flowerPotProperties()
 	);
+	public static final Block PINK_CORNFLOWER = registerBlockItem(
+			FBlockItemIds.PINK_CORNFLOWER,
+			p -> new FlowerBlock(MobEffects.JUMP_BOOST, 5.0F, p),
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.PLANT)
+					.noCollision()
+					.instabreak()
+					.sound(SoundType.GRASS)
+					.offsetType(BlockBehaviour.OffsetType.XZ)
+					.pushReaction(PushReaction.POPPED)
+	);
+	public static final Block POTTED_PINK_CORNFLOWER = registerBlock(
+			FBlockIds.POTTED_PINK_CORNFLOWER,
+			p -> new FlowerPotBlock(PINK_CORNFLOWER, p),
+			Blocks.flowerPotProperties()
+	);
+	public static final Block WHITE_CORNFLOWER = registerBlockItem(
+			FBlockItemIds.WHITE_CORNFLOWER,
+			p -> new FlowerBlock(MobEffects.JUMP_BOOST, 5.0F, p),
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.PLANT)
+					.noCollision()
+					.instabreak()
+					.sound(SoundType.GRASS)
+					.offsetType(BlockBehaviour.OffsetType.XZ)
+					.pushReaction(PushReaction.POPPED)
+	);
+	public static final Block POTTED_WHITE_CORNFLOWER = registerBlock(
+			FBlockIds.POTTED_WHITE_CORNFLOWER,
+			p -> new FlowerPotBlock(WHITE_CORNFLOWER, p),
+			Blocks.flowerPotProperties()
+	);
+	public static final Block REGENERATION_ROSE = registerBlockItem(
+			FBlockItemIds.REGENERATION_ROSE,
+			p -> new FRegenerationRoseBlock(MobEffects.REGENERATION, 10.0F, p),
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.PLANT)
+					.noCollision()
+					.instabreak()
+					.sound(SoundType.GRASS)
+					.offsetType(BlockBehaviour.OffsetType.XZ)
+					.pushReaction(PushReaction.POPPED)
+	);
+	public static final Block POTTED_REGENERATION_ROSE = registerBlock(
+			FBlockIds.POTTED_REGENERATION_ROSE,
+			p -> new FlowerPotBlock(REGENERATION_ROSE, p),
+			Blocks.flowerPotProperties()
+	);
 
 	public static final Block BLUE_SUCCULENT = registerBlockItem(
 			FBlockItemIds.BLUE_SUCCULENT,
@@ -581,6 +657,15 @@ public class FBlocks {
 	);
 	public static final Block LIGHT_BLUE_PETALS = registerBlockItem(
 			FBlockItemIds.LIGHT_BLUE_PETALS,
+			p -> new FlowerBedBlock(p, 3),
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.PLANT)
+					.noCollision()
+					.sound(SoundType.PINK_PETALS)
+					.pushReaction(PushReaction.POPPED)
+	);
+	public static final Block PASTEL_GREEN_PETALS = registerBlockItem(
+			FBlockItemIds.PASTEL_GREEN_PETALS,
 			p -> new FlowerBedBlock(p, 3),
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.PLANT)

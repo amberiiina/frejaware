@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": "minecraft:short_grass",
+        "weight": 12
+      },
+      {
+        "data": "minecraft:fern",
+        "weight": 4
+      },
+      {
+        "data": "frejaware:yellow_hibiscus",
+        "weight": 1
+      },
+      {
+        "data": "frejaware:white_hibiscus",
+        "weight": 1
+      }
+    ]
+  }
+}

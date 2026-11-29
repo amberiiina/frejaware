@@ -1,4 +1,3 @@
-
 package se.frejaware.WorldGen.Structures;
 
 import com.mojang.datafixers.util.Pair;
@@ -8,159 +7,102 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.Pools;
 import net.minecraft.data.worldgen.ProcessorLists;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 public class FPools {
 	public static void bootstrap(BootstrapContext<StructureTemplatePool> context) {
-		HolderGetter<StructureProcessorList> processors = context.lookup(Registries.PROCESSOR_LIST);
-		HolderGetter<StructureTemplatePool> pools = context.lookup(Registries.TEMPLATE_POOL);
-
-		Holder<StructureProcessorList> noProcessors = processors.getOrThrow(ProcessorLists.EMPTY);
-		Holder<StructureTemplatePool> fallback = pools.getOrThrow(Pools.EMPTY);
-
 		// ----------------------
 		// PEAR
 		// ----------------------
 
-		context.register(FStructureKeys.PEAR_ARCH_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:pear/arch", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.PEAR_BENCH_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:pear/bench", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.PEAR_BERRY_FARM_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:pear/berry_farm", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.PEAR_STONE_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:pear/stone_sulfur", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
+		register(context, FStructureKeys.PEAR_ARCH_POOL, "pear/arch");
+		register(context, FStructureKeys.PEAR_BENCH_POOL, "pear/bench");
+		register(context, FStructureKeys.PEAR_BERRY_FARM_POOL, "pear/berry_farm");
+		register(context, FStructureKeys.PEAR_STONE_POOL, "pear/stone_sulfur");
 
 		// ----------------------
 		// JACARANDA
 		// ----------------------
 
-		context.register(FStructureKeys.JACARANDA_AMETHYST_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:jacaranda/amethyst", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.JACARANDA_ARCH_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:jacaranda/arch", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.JACARANDA_POT_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:jacaranda/pot_copper", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:jacaranda/pot_stone", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.JACARANDA_STONE_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:jacaranda/stone_andesite", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:jacaranda/stone_diorite", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.JACARANDA_WELL_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:jacaranda/well", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
+		register(context, FStructureKeys.JACARANDA_AMETHYST_POOL, "jacaranda/amethyst");
+		register(context, FStructureKeys.JACARANDA_ARCH_POOL, "jacaranda/arch");
+		register(context, FStructureKeys.JACARANDA_FLOWER_BOX_POOL, "jacaranda/flower_box_1", "jacaranda/flower_box_2", "jacaranda/flower_box_3", "jacaranda/flower_box_4");
+		register(context, FStructureKeys.JACARANDA_POT_POOL, "jacaranda/pot_copper", "jacaranda/pot_stone");
+		register(context, FStructureKeys.JACARANDA_STONE_POOL, "jacaranda/stone_andesite", "jacaranda/stone_diorite");
+		register(context, FStructureKeys.JACARANDA_WELL_POOL, "jacaranda/well");
 
 		// ----------------------
 		// ORCHARD
 		// ----------------------
 
-		context.register(FStructureKeys.ORCHARD_ARCH_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:orchard/arch", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:orchard/arch_lantern", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:orchard/arch_lantern_low", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.ORCHARD_BIG_POT_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:orchard/big_pot_orange", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:orchard/big_pot_pear", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.ORCHARD_FARM_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:orchard/farm", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:orchard/farm_pineapple", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.ORCHARD_GARDEN_SHED_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:orchard/garden_shed/top", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.ORCHARD_GREENHOUSE_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:orchard/greenhouse", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:orchard/greenhouse_abandoned", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.ORCHARD_PERGOLA_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:orchard/pergola", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.ORCHARD_POT_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:orchard/pot_orange", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:orchard/pot_pear", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
+		register(context, FStructureKeys.ORCHARD_ARCH_POOL, "orchard/arch", "orchard/arch_lantern", "orchard/arch_lantern_low");
+		register(context, FStructureKeys.ORCHARD_BIG_POT_POOL, "orchard/big_pot_orange", "orchard/big_pot_pear");
+		register(context, FStructureKeys.ORCHARD_FARM_POOL, "orchard/farm", "orchard/farm_pineapple");
+		register(context, FStructureKeys.ORCHARD_GARDEN_SHED_POOL, "orchard/garden_shed/top");
+		register(context, FStructureKeys.ORCHARD_GREENHOUSE_POOL, "orchard/greenhouse", "orchard/greenhouse_abandoned");
+		register(context, FStructureKeys.ORCHARD_LOG_PILE_POOL, "orchard/log_pile");
+		register(context, FStructureKeys.ORCHARD_PERGOLA_POOL, "orchard/pergola");
+		register(context, FStructureKeys.ORCHARD_POT_POOL, "orchard/pot_orange", "orchard/pot_pear");
+		register(context, FStructureKeys.ORCHARD_WALL_RUIN_POOL, "orchard/wall_ruin");
 
 		// ----------------------
 		// ARCTIC
 		// ----------------------
 
-		context.register(FStructureKeys.ARCTIC_FLOWER_FARM_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:arctic/flower_farm", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.ARCTIC_LAMP_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:arctic/lamp_ice_candle", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:arctic/lamp_ice_lantern", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:arctic/lamp_ice_soul_lantern", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:arctic/lamp_snow_candle", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:arctic/lamp_snow_lantern", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:arctic/lamp_snow_soul_lantern", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.ARCTIC_SNOWCASTLE_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:arctic/snowcastle", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.ARCTIC_SNOWMAN_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:arctic/snowman", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.ARCTIC_WELL_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:arctic/well", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
+		register(context, FStructureKeys.ARCTIC_FLOWER_FARM_POOL, "arctic/flower_farm");
+		register(context, FStructureKeys.ARCTIC_HOT_SPRING_POOL, "arctic/hot_spring/top");
+		register(context, FStructureKeys.ARCTIC_LAMP_POOL,
+				"arctic/lamp_ice_candle", "arctic/lamp_ice_lantern", "arctic/lamp_ice_soul_lantern", "arctic/lamp_snow_candle", "arctic/lamp_snow_lantern", "arctic/lamp_snow_soul_lantern");
+		register(context, FStructureKeys.ARCTIC_SNOWCASTLE_POOL, "arctic/snowcastle");
+		register(context, FStructureKeys.ARCTIC_SNOWMAN_POOL, "arctic/snowman");
+		register(context, FStructureKeys.ARCTIC_WELL_POOL, "arctic/well");
+
+		// ----------------------
+		// FALLEN TREES
+		// ----------------------
+
+		register(context, FStructureKeys.BLUE_SPRUCE_FALLEN_POOL, "fallen_trees/blue_spruce", "fallen_trees/blue_spruce_long");
+		register(context, FStructureKeys.JACARANDA_FALLEN_POOL, "fallen_trees/jacaranda", "fallen_trees/jacaranda_long");
+		register(context, FStructureKeys.OAK_FALLEN_POOL, "fallen_trees/oak", "fallen_trees/oak_long");
+		register(context, FStructureKeys.PEAR_FALLEN_POOL, "fallen_trees/pear", "fallen_trees/pear_long");
 
 		// ----------------------
 		// DESERT
 		// ----------------------
 
-		context.register(FStructureKeys.DESERT_ARCH_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:desert/arch", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.DESERT_DEAD_TREE_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:desert/dead_tree", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.DESERT_DRY_POND_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:desert/dry_pond/top", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.DESERT_FOSSIL_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:desert/fossil", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.DESERT_LAMP_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:desert/lamp", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:desert/lamp_red", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.DESERT_MUD_PYRAMID_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:desert/mud_pyramid/top", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.DESERT_PALM_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:desert/palm", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.DESERT_SANDCASTLE_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:desert/sandcastle", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.DESERT_SHRINE_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:desert/shrine", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
-		context.register(FStructureKeys.DESERT_STONE_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:desert/stone_granite", noProcessors), 1),
-				Pair.of(StructurePoolElement.single("frejaware:desert/stone_red_sandstone", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
+		register(context, FStructureKeys.DESERT_ARCH_POOL, "desert/arch");
+		register(context, FStructureKeys.DESERT_DEAD_TREE_POOL, "desert/dead_tree");
+		register(context, FStructureKeys.DESERT_DRY_POND_POOL, "desert/dry_pond/top");
+		register(context, FStructureKeys.DESERT_FOSSIL_POOL, "desert/fossil");
+		register(context, FStructureKeys.DESERT_FOUNTAIN_POOL, "desert/fountain/root");
+		register(context, FStructureKeys.DESERT_LAMP_POOL, "desert/lamp", "desert/lamp_red");
+		register(context, FStructureKeys.DESERT_MINI_PYRAMID_POOL, "desert/mini_pyramid/top");
+		register(context, FStructureKeys.DESERT_MUD_PYRAMID_POOL, "desert/mud_pyramid/top");
+		register(context, FStructureKeys.DESERT_OASIS_POOL, "desert/oasis/top");
+		register(context, FStructureKeys.DESERT_PALM_POOL, "desert/palm");
+		register(context, FStructureKeys.DESERT_SANDCASTLE_POOL, "desert/sandcastle");
+		register(context, FStructureKeys.DESERT_SHRINE_POOL, "desert/shrine");
+		register(context, FStructureKeys.DESERT_STONE_POOL, "desert/stone_granite", "desert/stone_red_sandstone");
 
 		// ----------------------
 		// BEACH
 		// ----------------------
 
-		context.register(FStructureKeys.BEACH_SANDCASTLE_POOL, new StructureTemplatePool(fallback, List.of(
-				Pair.of(StructurePoolElement.single("frejaware:beach/sandcastle", noProcessors), 1)
-		), StructureTemplatePool.Projection.RIGID));
+		register(context, FStructureKeys.BEACH_SANDCASTLE_POOL, "beach/sandcastle");
+	}
+
+	private static void register(BootstrapContext<StructureTemplatePool> context, ResourceKey<StructureTemplatePool> key, String... paths) {
+		List<Pair<Function<StructureTemplatePool.Projection, ? extends StructurePoolElement>, Integer>> elements = new ArrayList<>();
+		for (String path : paths) {
+			elements.add(Pair.of(StructurePoolElement.single("frejaware:" + path, context.lookup(Registries.PROCESSOR_LIST).getOrThrow(ProcessorLists.EMPTY)), 1));
+		}
+		context.register(key, new StructureTemplatePool(context.lookup(Registries.TEMPLATE_POOL).getOrThrow(Pools.EMPTY), elements, StructureTemplatePool.Projection.RIGID));
 	}
 }

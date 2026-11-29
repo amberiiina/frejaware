@@ -15,7 +15,8 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
-import se.frejaware.WorldGen.Biome.FBiomes;
+import se.frejaware.WorldGen.Biomes.FBiomes;
+import se.frejaware.WorldGen.Structures.Custom.FJigsawStructure;
 
 import java.util.Map;
 
@@ -37,9 +38,9 @@ public class FStructures {
 		// JACARANDA
 		// ----------------------
 
-		// generates perfectly
 		thinBeard(context, FStructureKeys.JACARANDA_AMETHYST, FStructureKeys.JACARANDA_AMETHYST_POOL, FBiomes.JACARANDA_GLADE);
 		thinBeard(context, FStructureKeys.JACARANDA_ARCH, FStructureKeys.JACARANDA_ARCH_POOL, FBiomes.JACARANDA_GLADE);
+		thinBeard(context, FStructureKeys.JACARANDA_FLOWER_BOX, FStructureKeys.JACARANDA_FLOWER_BOX_POOL, FBiomes.JACARANDA_GLADE);
 		thinBeard(context, FStructureKeys.JACARANDA_POT, FStructureKeys.JACARANDA_POT_POOL, FBiomes.JACARANDA_GLADE);
 		thinBeard(context, FStructureKeys.JACARANDA_STONE, FStructureKeys.JACARANDA_STONE_POOL, FBiomes.JACARANDA_GLADE);
 		noBeard(context, FStructureKeys.JACARANDA_WELL, FStructureKeys.JACARANDA_WELL_POOL, FBiomes.JACARANDA_GLADE, -2);
@@ -48,37 +49,49 @@ public class FStructures {
 		// ORCHARD
 		// ----------------------
 
-		// generates perfectly
 		thinBeard(context, FStructureKeys.ORCHARD_ARCH, FStructureKeys.ORCHARD_ARCH_POOL, FBiomes.ORCHARD);
 		thinBeard(context, FStructureKeys.ORCHARD_BIG_POT, FStructureKeys.ORCHARD_BIG_POT_POOL, FBiomes.ORCHARD);
 		thinBeard(context, FStructureKeys.ORCHARD_FARM, FStructureKeys.ORCHARD_FARM_POOL, FBiomes.ORCHARD);
 		thinBeardJigsaw(context, FStructureKeys.ORCHARD_GARDEN_SHED, FStructureKeys.ORCHARD_GARDEN_SHED_POOL, FBiomes.ORCHARD, 2);
 		thinBeard(context, FStructureKeys.ORCHARD_GREENHOUSE, FStructureKeys.ORCHARD_GREENHOUSE_POOL, FBiomes.ORCHARD);
+		thinBeard(context, FStructureKeys.ORCHARD_LOG_PILE, FStructureKeys.ORCHARD_LOG_PILE_POOL, FBiomes.ORCHARD);
 		thinBeard(context, FStructureKeys.ORCHARD_PERGOLA, FStructureKeys.ORCHARD_PERGOLA_POOL, FBiomes.ORCHARD);
 		thinBeard(context, FStructureKeys.ORCHARD_POT, FStructureKeys.ORCHARD_POT_POOL, FBiomes.ORCHARD);
+		thinBeard(context, FStructureKeys.ORCHARD_WALL_RUIN, FStructureKeys.ORCHARD_WALL_RUIN_POOL, FBiomes.ORCHARD);
 
 		// ----------------------
 		// ARCTIC
 		// ----------------------
 
-		// generates perfectly
 		thinBeard(context, FStructureKeys.ARCTIC_FLOWER_FARM, FStructureKeys.ARCTIC_FLOWER_FARM_POOL, FBiomes.ARCTIC);
+		thinBeardJigsaw(context, FStructureKeys.ARCTIC_HOT_SPRING, FStructureKeys.ARCTIC_HOT_SPRING_POOL, FBiomes.ARCTIC, 2);
 		thinBeard(context, FStructureKeys.ARCTIC_LAMP, FStructureKeys.ARCTIC_LAMP_POOL, FBiomes.ARCTIC);
 		thinBeard(context, FStructureKeys.ARCTIC_SNOWCASTLE, FStructureKeys.ARCTIC_SNOWCASTLE_POOL, FBiomes.ARCTIC);
 		thinBeard(context, FStructureKeys.ARCTIC_SNOWMAN, FStructureKeys.ARCTIC_SNOWMAN_POOL, FBiomes.ARCTIC);
 		noBeard(context, FStructureKeys.ARCTIC_WELL, FStructureKeys.ARCTIC_WELL_POOL, FBiomes.ARCTIC, -2);
 
 		// ----------------------
+		// FALLEN TREES
+		// ----------------------
+
+		thinBeard(context, FStructureKeys.BLUE_SPRUCE_FALLEN, FStructureKeys.BLUE_SPRUCE_FALLEN_POOL, FBiomes.ARCTIC);
+		thinBeard(context, FStructureKeys.JACARANDA_FALLEN, FStructureKeys.JACARANDA_FALLEN_POOL, FBiomes.JACARANDA_GLADE);
+		thinBeard(context, FStructureKeys.OAK_FALLEN, FStructureKeys.OAK_FALLEN_POOL, FBiomes.ORCHARD);
+		thinBeard(context, FStructureKeys.PEAR_FALLEN, FStructureKeys.PEAR_FALLEN_POOL, FBiomes.PEAR_MEADOW);
+
+		// ----------------------
 		// DESERT
 		// ----------------------
 
-		// generates perfectly
 		thinBeard(context, FStructureKeys.DESERT_ARCH, FStructureKeys.DESERT_ARCH_POOL, Biomes.DESERT);
 		thinBeard(context, FStructureKeys.DESERT_DEAD_TREE, FStructureKeys.DESERT_DEAD_TREE_POOL, Biomes.DESERT);
 		thinBeardJigsaw(context, FStructureKeys.DESERT_DRY_POND, FStructureKeys.DESERT_DRY_POND_POOL, Biomes.DESERT, 2);
 		thinBeard(context, FStructureKeys.DESERT_FOSSIL, FStructureKeys.DESERT_FOSSIL_POOL, Biomes.DESERT);
+		thinBeardJigsaw(context, FStructureKeys.DESERT_FOUNTAIN, FStructureKeys.DESERT_FOUNTAIN_POOL, Biomes.DESERT, 2);
 		thinBeard(context, FStructureKeys.DESERT_LAMP, FStructureKeys.DESERT_LAMP_POOL, Biomes.DESERT);
+		thinBeardJigsaw(context, FStructureKeys.DESERT_MINI_PYRAMID, FStructureKeys.DESERT_MINI_PYRAMID_POOL, Biomes.DESERT, 2);
 		thinBeardJigsaw(context, FStructureKeys.DESERT_MUD_PYRAMID, FStructureKeys.DESERT_MUD_PYRAMID_POOL, Biomes.DESERT, 2);
+		thinBeardJigsaw(context, FStructureKeys.DESERT_OASIS, FStructureKeys.DESERT_OASIS_POOL, Biomes.DESERT, 2);
 		thinBeard(context, FStructureKeys.DESERT_PALM, FStructureKeys.DESERT_PALM_POOL, Biomes.DESERT);
 		thinBeard(context, FStructureKeys.DESERT_SANDCASTLE, FStructureKeys.DESERT_SANDCASTLE_POOL, Biomes.DESERT);
 		thinBeard(context, FStructureKeys.DESERT_SHRINE, FStructureKeys.DESERT_SHRINE_POOL, Biomes.DESERT);

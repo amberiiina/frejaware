@@ -12,8 +12,6 @@ public class FBlockIds {
 	// BLOCKS
 	// ----------------------
 
-	// MOLLY
-
 	// BLOM
 	public static final ResourceKey<Block> POTTED_WHITE_ORCHID = create("potted_white_orchid");
 	public static final ResourceKey<Block> POTTED_YELLOW_TULIP = create("potted_yellow_tulip");
@@ -34,6 +32,9 @@ public class FBlockIds {
 	public static final ResourceKey<Block> POTTED_CORAL_CARNATION = create("potted_coral_carnation");
 	public static final ResourceKey<Block> POTTED_VIOLET_CARNATION = create("potted_violet_carnation");
 	public static final ResourceKey<Block> POTTED_YELLOW_CARNATION = create("potted_yellow_carnation");
+	public static final ResourceKey<Block> POTTED_PINK_CORNFLOWER = create("potted_pink_cornflower");
+	public static final ResourceKey<Block> POTTED_WHITE_CORNFLOWER = create("potted_white_cornflower");
+	public static final ResourceKey<Block> POTTED_REGENERATION_ROSE = create("potted_regeneration_rose");
 
 	public static final ResourceKey<Block> POTTED_BLUE_SUCCULENT = create("potted_blue_succulent");
 	public static final ResourceKey<Block> POTTED_RED_SUCCULENT = create("potted_red_succulent");

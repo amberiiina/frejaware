@@ -5,12 +5,11 @@ import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.CarriedBlockLayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import se.frejaware.Entities.Custom.FGlacierman;
+import se.frejaware.Entities.Custom.Arctic.FGlacierman;
 import se.frejaware.F;
 import se.frejaware.client.Model.FModelLayers;
 
@@ -21,7 +20,7 @@ public class FGlaciermanRenderer extends MobRenderer<FGlacierman, FGlaciermanRen
 	private final BlockModelResolver blockModelResolver;
 
 	public FGlaciermanRenderer(final EntityRendererProvider.Context context) {
-		super(context, new FGlaciermanModel(context.bakeLayer(FModelLayers.GLACIERMAN)), 0.5F);
+		super(context, new FGlaciermanModel<>(context.bakeLayer(FModelLayers.GLACIERMAN)), 0.5F);
 		this.blockModelResolver = context.getBlockModelResolver();
 		this.addLayer(new FGlacierEyesLayer(this));
 		this.addLayer(new FCarriedBlockLayer(this));

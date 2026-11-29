@@ -1,12 +1,20 @@
 {
   "values": [
-    "frejaware:rose_quartz_helmet",
-    "frejaware:rose_quartz_chestplate",
-    "frejaware:rose_quartz_leggings",
-    "frejaware:rose_quartz_boots",
+    "frejaware:fur_helmet",
+    "frejaware:fur_chestplate",
+    "frejaware:fur_leggings",
+    "frejaware:fur_boots",
+    "frejaware:fur_padded_chainmail_helmet",
+    "frejaware:fur_padded_chainmail_chestplate",
+    "frejaware:fur_padded_chainmail_leggings",
+    "frejaware:fur_padded_chainmail_boots",
     "frejaware:transium_helmet",
     "frejaware:transium_chestplate",
     "frejaware:transium_leggings",
-    "frejaware:transium_boots"
+    "frejaware:transium_boots",
+    "frejaware:rose_quartz_helmet",
+    "frejaware:rose_quartz_chestplate",
+    "frejaware:rose_quartz_leggings",
+    "frejaware:rose_quartz_boots"
   ]
 }

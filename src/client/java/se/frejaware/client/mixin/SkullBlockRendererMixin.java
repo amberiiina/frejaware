@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import se.frejaware.Blocks.Custom.FSkullBlock;
+import se.frejaware.Blocks.Custom.Golem.FSkullBlock;
 import se.frejaware.client.Model.FModelLayers;
 import se.frejaware.client.Model.Golem.FGolemSkullModel;
 

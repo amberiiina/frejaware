@@ -51,11 +51,31 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "collect_pink_cornflower": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frejaware:pink_cornflower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "collect_purple_crocus": {
       "conditions": {
         "items": [
           {
             "items": "frejaware:purple_crocus"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "collect_regeneration_rose": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frejaware:regeneration_rose"
           }
         ]
       },
@@ -96,6 +116,16 @@
         "items": [
           {
             "items": "frejaware:white_carnation"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "collect_white_cornflower": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frejaware:white_cornflower"
           }
         ]
       },
@@ -222,6 +252,15 @@
     ],
     [
       "collect_yellow_carnation"
+    ],
+    [
+      "collect_pink_cornflower"
+    ],
+    [
+      "collect_white_cornflower"
+    ],
+    [
+      "collect_regeneration_rose"
     ]
   ],
   "rewards": {

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bone_meal",
+    "minecraft:sand",
+    "frejaware:white_cactus_flower"
+  ],
+  "result": {
+    "id": "frejaware:desert_bone_meal"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "parent": "frejaware:cover_me_in_fur",
+  "criteria": {
+    "fur_padded_chainmail_armor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frejaware:fur_padded_chainmail_helmet"
+          },
+          {
+            "items": "frejaware:fur_padded_chainmail_chestplate"
+          },
+          {
+            "items": "frejaware:fur_padded_chainmail_leggings"
+          },
+          {
+            "items": "frejaware:fur_padded_chainmail_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.frejaware.chain_me_up.description"
+    },
+    "icon": {
+      "id": "frejaware:fur_padded_chainmail_chestplate"
+    },
+    "title": {
+      "translate": "advancements.frejaware.chain_me_up.title"
+    }
+  },
+  "requirements": [
+    [
+      "fur_padded_chainmail_armor"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

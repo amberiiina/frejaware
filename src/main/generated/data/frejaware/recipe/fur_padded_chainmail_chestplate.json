@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "frejaware:fur_chestplate",
+    "C": "minecraft:iron_chain"
+  },
+  "pattern": [
+    "C#C",
+    "CCC",
+    "CCC"
+  ],
+  "result": {
+    "id": "frejaware:fur_padded_chainmail_chestplate"
+  }
+}

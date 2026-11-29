@@ -14,6 +14,7 @@ import se.frejaware.client.Model.IronBell.FIronBellModel;
 import se.frejaware.client.Model.IronBell.FIronBellSpecialRenderer;
 import se.frejaware.client.Model.Golem.FGolemModel;
 import se.frejaware.client.Model.Golem.FGolemSkullModel;
+import se.frejaware.client.Model.RoseQuartzShield.FRoseQuartzShieldSpecialRenderer;
 
 public class FModelLayers {
 	// ----------------------

@@ -18,17 +18,16 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import se.frejaware.Blocks.FBlockEntityTypes;
 import se.frejaware.Blocks.FBlocks;
-import se.frejaware.client.Model.FColdBar;
-import se.frejaware.client.Model.FGlaciermanParticle;
+import se.frejaware.client.Gui.FColdBar;
+import se.frejaware.client.Particle.FGlaciermanParticle;
 import se.frejaware.Shared.FParticles;
-import se.frejaware.Blocks.Custom.FSkullBlock;
+import se.frejaware.Blocks.Custom.Golem.FSkullBlock;
 import se.frejaware.Entities.FEntityTypes;
-import se.frejaware.Entities.Custom.FGolem;
+import se.frejaware.Entities.Custom.Golem.FGolem;
 import se.frejaware.F;
+import se.frejaware.client.Particle.FHeartParticle;
 import se.frejaware.client.Model.FrostbiteCrawler.FFrostbiteCrawlerRenderer;
 import se.frejaware.client.Model.Glacierman.FGlaciermanRenderer;
 import se.frejaware.client.Model.Glaze.FGlazeRenderer;
@@ -49,6 +48,7 @@ public class FClient implements ClientModInitializer {
 
 		// MOLLY
 		BlockEntityRenderers.register(FBlockEntityTypes.IRON_BELL, FIronBellRenderer::new);
+		ParticleProviderRegistry.getInstance().register(FParticles.PINK_HEART, FHeartParticle.Provider::new);
 
 		// ENTITIES
 		EntityRenderers.register(FEntityTypes.MOOBLOOM, FMoobloomRenderer::new);

@@ -13,6 +13,7 @@ public class FBlockItemIds {
 
 	// MOLLY
 	public static final BlockItemId IRON_BELL = create("iron_bell");
+	public static final BlockItemId CHERRY_JUKEBOX = create("cherry_jukebox");
 	public static final BlockItemId PEACH_SEASHELL = create("peach_seashell");
 	public static final BlockItemId PEARL_SEASHELL = create("pearl_seashell");
 	public static final BlockItemId ORCHID_SEASHELL = create("orchid_seashell");
@@ -61,6 +62,9 @@ public class FBlockItemIds {
 	public static final BlockItemId CORAL_CARNATION = create("coral_carnation");
 	public static final BlockItemId VIOLET_CARNATION = create("violet_carnation");
 	public static final BlockItemId YELLOW_CARNATION = create("yellow_carnation");
+	public static final BlockItemId PINK_CORNFLOWER = create("pink_cornflower");
+	public static final BlockItemId WHITE_CORNFLOWER = create("white_cornflower");
+	public static final BlockItemId REGENERATION_ROSE = create("regeneration_rose");
 
 	public static final BlockItemId BLUE_SUCCULENT = create("blue_succulent");
 	public static final BlockItemId RED_SUCCULENT = create("red_succulent");
@@ -73,6 +77,7 @@ public class FBlockItemIds {
 	public static final BlockItemId WHITE_PETALS = create("white_petals");
 	public static final BlockItemId PURPLE_PETALS = create("purple_petals");
 	public static final BlockItemId LIGHT_BLUE_PETALS = create("light_blue_petals");
+	public static final BlockItemId PASTEL_GREEN_PETALS = create("pastel_green_petals");
 
 	public static final BlockItemId ROUND_BUSH = create("round_bush");
 	public static final BlockItemId DRY_CACTUS = create("dry_cactus");

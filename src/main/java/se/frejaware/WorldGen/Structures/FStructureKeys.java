@@ -32,14 +32,6 @@ public class FStructureKeys {
 	// JACARANDA
 	// ----------------------
 
-	public static final ResourceKey<Structure> JACARANDA_WELL = structure("jacaranda_well");
-	public static final ResourceKey<StructureSet> JACARANDA_WELL_SET = set("jacaranda_well_set");
-	public static final ResourceKey<StructureTemplatePool> JACARANDA_WELL_POOL = pool("jacaranda_well_pool");
-
-	public static final ResourceKey<Structure> JACARANDA_POT = structure("jacaranda_pot");
-	public static final ResourceKey<StructureSet> JACARANDA_POT_SET = set("jacaranda_pot_set");
-	public static final ResourceKey<StructureTemplatePool> JACARANDA_POT_POOL = pool("jacaranda_pot_pool");
-
 	public static final ResourceKey<Structure> JACARANDA_ARCH = structure("jacaranda_arch");
 	public static final ResourceKey<StructureSet> JACARANDA_ARCH_SET = set("jacaranda_arch_set");
 	public static final ResourceKey<StructureTemplatePool> JACARANDA_ARCH_POOL = pool("jacaranda_arch_pool");
@@ -48,9 +40,22 @@ public class FStructureKeys {
 	public static final ResourceKey<StructureSet> JACARANDA_AMETHYST_SET = set("jacaranda_amethyst_set");
 	public static final ResourceKey<StructureTemplatePool> JACARANDA_AMETHYST_POOL = pool("jacaranda_amethyst_pool");
 
+	public static final ResourceKey<Structure> JACARANDA_FLOWER_BOX = structure("jacaranda_flower_box");
+	public static final ResourceKey<StructureSet> JACARANDA_FLOWER_BOX_SET = set("jacaranda_flower_box_set");
+	public static final ResourceKey<StructureTemplatePool> JACARANDA_FLOWER_BOX_POOL = pool("jacaranda_flower_box_pool");
+
+
+	public static final ResourceKey<Structure> JACARANDA_POT = structure("jacaranda_pot");
+	public static final ResourceKey<StructureSet> JACARANDA_POT_SET = set("jacaranda_pot_set");
+	public static final ResourceKey<StructureTemplatePool> JACARANDA_POT_POOL = pool("jacaranda_pot_pool");
+
 	public static final ResourceKey<Structure> JACARANDA_STONE = structure("jacaranda_stone");
 	public static final ResourceKey<StructureSet> JACARANDA_STONE_SET = set("jacaranda_stone_set");
 	public static final ResourceKey<StructureTemplatePool> JACARANDA_STONE_POOL = pool("jacaranda_stone_pool");
+
+	public static final ResourceKey<Structure> JACARANDA_WELL = structure("jacaranda_well");
+	public static final ResourceKey<StructureSet> JACARANDA_WELL_SET = set("jacaranda_well_set");
+	public static final ResourceKey<StructureTemplatePool> JACARANDA_WELL_POOL = pool("jacaranda_well_pool");
 
 	// ----------------------
 	// ORCHARD
@@ -76,6 +81,10 @@ public class FStructureKeys {
 	public static final ResourceKey<StructureSet> ORCHARD_GREENHOUSE_SET = set("orchard_greenhouse_set");
 	public static final ResourceKey<StructureTemplatePool> ORCHARD_GREENHOUSE_POOL = pool("orchard_greenhouse_pool");
 
+	public static final ResourceKey<Structure> ORCHARD_LOG_PILE = structure("orchard_log_pile");
+	public static final ResourceKey<StructureSet> ORCHARD_LOG_PILE_SET = set("orchard_log_pile_set");
+	public static final ResourceKey<StructureTemplatePool> ORCHARD_LOG_PILE_POOL = pool("orchard_log_pile_pool");
+
 	public static final ResourceKey<Structure> ORCHARD_PERGOLA = structure("orchard_pergola");
 	public static final ResourceKey<StructureSet> ORCHARD_PERGOLA_SET = set("orchard_pergola_set");
 	public static final ResourceKey<StructureTemplatePool> ORCHARD_PERGOLA_POOL = pool("orchard_pergola_pool");
@@ -84,6 +93,10 @@ public class FStructureKeys {
 	public static final ResourceKey<StructureSet> ORCHARD_POT_SET = set("orchard_pot_set");
 	public static final ResourceKey<StructureTemplatePool> ORCHARD_POT_POOL = pool("orchard_pot_pool");
 
+	public static final ResourceKey<Structure> ORCHARD_WALL_RUIN = structure("orchard_wall_ruin");
+	public static final ResourceKey<StructureSet> ORCHARD_WALL_RUIN_SET = set("orchard_wall_ruin_set");
+	public static final ResourceKey<StructureTemplatePool> ORCHARD_WALL_RUIN_POOL = pool("orchard_wall_ruin_pool");
+
 	// ----------------------
 	// ARCTIC
 	// ----------------------
@@ -91,6 +104,10 @@ public class FStructureKeys {
 	public static final ResourceKey<Structure> ARCTIC_FLOWER_FARM = structure("arctic_flower_farm");
 	public static final ResourceKey<StructureSet> ARCTIC_FLOWER_FARM_SET = set("arctic_flower_farm_set");
 	public static final ResourceKey<StructureTemplatePool> ARCTIC_FLOWER_FARM_POOL = pool("arctic_flower_farm_pool");
+
+	public static final ResourceKey<Structure> ARCTIC_HOT_SPRING = structure("arctic_hot_spring");
+	public static final ResourceKey<StructureSet> ARCTIC_HOT_SPRING_SET = set("arctic_hot_spring_set");
+	public static final ResourceKey<StructureTemplatePool> ARCTIC_HOT_SPRING_POOL = pool("arctic_hot_spring_pool");
 
 	public static final ResourceKey<Structure> ARCTIC_LAMP = structure("arctic_lamp");
 	public static final ResourceKey<StructureSet> ARCTIC_LAMP_SET = set("arctic_lamp_set");
@@ -107,6 +124,26 @@ public class FStructureKeys {
 	public static final ResourceKey<Structure> ARCTIC_WELL = structure("arctic_well");
 	public static final ResourceKey<StructureSet> ARCTIC_WELL_SET = set("arctic_well_set");
 	public static final ResourceKey<StructureTemplatePool> ARCTIC_WELL_POOL = pool("arctic_well_pool");
+
+	// ----------------------
+	// FALLEN TREES
+	// ----------------------
+
+	public static final ResourceKey<Structure> BLUE_SPRUCE_FALLEN = structure("blue_spruce_fallen");
+	public static final ResourceKey<StructureSet> BLUE_SPRUCE_FALLEN_SET = set("blue_spruce_fallen_set");
+	public static final ResourceKey<StructureTemplatePool> BLUE_SPRUCE_FALLEN_POOL = pool("blue_spruce_fallen_pool");
+
+	public static final ResourceKey<Structure> JACARANDA_FALLEN = structure("jacaranda_fallen");
+	public static final ResourceKey<StructureSet> JACARANDA_FALLEN_SET = set("jacaranda_fallen_set");
+	public static final ResourceKey<StructureTemplatePool> JACARANDA_FALLEN_POOL = pool("jacaranda_fallen_pool");
+
+	public static final ResourceKey<Structure> OAK_FALLEN = structure("oak_fallen");
+	public static final ResourceKey<StructureSet> OAK_FALLEN_SET = set("oak_fallen_set");
+	public static final ResourceKey<StructureTemplatePool>OAK_FALLEN_POOL = pool("oak_fallen_pool");
+
+	public static final ResourceKey<Structure> PEAR_FALLEN = structure("pear_fallen");
+	public static final ResourceKey<StructureSet> PEAR_FALLEN_SET = set("pear_fallen_set");
+	public static final ResourceKey<StructureTemplatePool> PEAR_FALLEN_POOL = pool("pear_fallen_pool");
 
 	// ----------------------
 	// DESERT
@@ -128,13 +165,25 @@ public class FStructureKeys {
 	public static final ResourceKey<StructureSet> DESERT_FOSSIL_SET = set("desert_fossil_set");
 	public static final ResourceKey<StructureTemplatePool> DESERT_FOSSIL_POOL = pool("desert_fossil_pool");
 
+	public static final ResourceKey<Structure> DESERT_FOUNTAIN = structure("desert_fountain");
+	public static final ResourceKey<StructureSet> DESERT_FOUNTAIN_SET = set("desert_fountain_set");
+	public static final ResourceKey<StructureTemplatePool> DESERT_FOUNTAIN_POOL = pool("desert_fountain_pool");
+
 	public static final ResourceKey<Structure> DESERT_LAMP = structure("desert_lamp");
 	public static final ResourceKey<StructureSet> DESERT_LAMP_SET = set("desert_lamp_set");
 	public static final ResourceKey<StructureTemplatePool> DESERT_LAMP_POOL = pool("desert_lamp_pool");
 
+	public static final ResourceKey<Structure> DESERT_MINI_PYRAMID = structure("desert_mini_pyramid");
+	public static final ResourceKey<StructureSet> DESERT_MINI_PYRAMID_SET = set("desert_mini_pyramid_set");
+	public static final ResourceKey<StructureTemplatePool> DESERT_MINI_PYRAMID_POOL = pool("desert_mini_pyramid_pool");
+
 	public static final ResourceKey<Structure> DESERT_MUD_PYRAMID = structure("desert_mud_pyramid");
 	public static final ResourceKey<StructureSet> DESERT_MUD_PYRAMID_SET = set("desert_mud_pyramid_set");
 	public static final ResourceKey<StructureTemplatePool> DESERT_MUD_PYRAMID_POOL = pool("desert_mud_pyramid_pool");
+
+	public static final ResourceKey<Structure> DESERT_OASIS = structure("desert_oasis");
+	public static final ResourceKey<StructureSet> DESERT_OASIS_SET = set("desert_oasis_set");
+	public static final ResourceKey<StructureTemplatePool> DESERT_OASIS_POOL = pool("desert_oasis_pool");
 
 	public static final ResourceKey<Structure> DESERT_PALM = structure("desert_palm");
 	public static final ResourceKey<StructureSet> DESERT_PALM_SET = set("desert_palm_set");

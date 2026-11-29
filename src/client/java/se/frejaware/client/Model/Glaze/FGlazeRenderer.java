@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import se.frejaware.Entities.Custom.FGlaze;
+import se.frejaware.Entities.Custom.Arctic.FGlaze;
 import se.frejaware.F;
 import se.frejaware.client.Model.FModelLayers;
 

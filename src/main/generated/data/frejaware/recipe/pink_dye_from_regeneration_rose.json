@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "frejaware:regeneration_rose"
+  ],
+  "result": {
+    "id": "minecraft:pink_dye"
+  }
+}

@@ -3,6 +3,8 @@ package se.frejaware.client.mixin;
 import net.minecraft.client.resources.SplashManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.util.profiling.ProfilerFiller;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -18,13 +20,7 @@ public abstract class SplashMixin {
 	private List<Component> splashes;
 
 	@Inject(method = "apply", at = @At("TAIL"))
-	private void frejaware$addSplashes(
-			List<Component> preparations,
-			net.minecraft.server.packs.resources.ResourceManager manager,
-			net.minecraft.util.profiling.ProfilerFiller profiler,
-			CallbackInfo ci
-	) {
-
+	private void frejaware$addSplashes(List<Component> preparations, ResourceManager manager, ProfilerFiller profiler, CallbackInfo ci) {
 		List<Component> list = new ArrayList<>();
 
 		splash(list, "Trans rights!");

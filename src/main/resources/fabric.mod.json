@@ -26,7 +26,7 @@
           "se.frejaware.client.Datagen.DataGenerator"
 		],
 		"terrablender": [
-			"se.frejaware.WorldGen.Biome.FTerraBlender"
+			"se.frejaware.WorldGen.Biomes.FTerraBlender"
 		]
 	},
 	"mixins": [

@@ -13,6 +13,9 @@ public class FItemIds {
 	// MOLLY
 	public static final ResourceKey<Item> BUTTERFLY_POTTERY_SHERD = create("butterfly_pottery_sherd");
 	public static final ResourceKey<Item> PINK_BONE_MEAL = create("pink_bone_meal");
+	public static final ResourceKey<Item> DESERT_BONE_MEAL = create("desert_bone_meal");
+	public static final ResourceKey<Item> FROST_BONE_MEAL = create("frost_bone_meal");
+	public static final ResourceKey<Item> TROPICAL_BONE_MEAL = create("tropical_bone_meal");
 
 	// ENTITIES
 	public static final ResourceKey<Item> MOOBLOOM_SPAWN_EGG = create("moobloom_spawn_egg");
@@ -33,6 +36,15 @@ public class FItemIds {
 
 	// ARCTIC
 	public static final ResourceKey<Item> AQUAMARINE_SHARD = create("aquamarine_shard");
+	public static final ResourceKey<Item> FUR = create("fur");
+	public static final ResourceKey<Item> FUR_HELMET = create("fur_helmet");
+	public static final ResourceKey<Item> FUR_CHESTPLATE = create("fur_chestplate");
+	public static final ResourceKey<Item> FUR_LEGGINGS = create("fur_leggings");
+	public static final ResourceKey<Item> FUR_BOOTS = create("fur_boots");
+	public static final ResourceKey<Item> FUR_PADDED_CHAINMAIL_HELMET = create("fur_padded_chainmail_helmet");
+	public static final ResourceKey<Item> FUR_PADDED_CHAINMAIL_CHESTPLATE = create("fur_padded_chainmail_chestplate");
+	public static final ResourceKey<Item> FUR_PADDED_CHAINMAIL_LEGGINGS = create("fur_padded_chainmail_leggings");
+	public static final ResourceKey<Item> FUR_PADDED_CHAINMAIL_BOOTS = create("fur_padded_chainmail_boots");
 
 	// MUSIC
 	public static final ResourceKey<Item> MUSIC_DISC_RYM = create("music_disc_rym");

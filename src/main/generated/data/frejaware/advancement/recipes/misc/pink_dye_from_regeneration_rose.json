@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_regeneration_rose": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frejaware:regeneration_rose"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "frejaware:pink_dye_from_regeneration_rose"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_regeneration_rose"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "frejaware:pink_dye_from_regeneration_rose"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pink_cornflower": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frejaware:pink_cornflower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "frejaware:pink_dye_from_pink_cornflower"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pink_cornflower"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "frejaware:pink_dye_from_pink_cornflower"
+    ]
+  }
+}

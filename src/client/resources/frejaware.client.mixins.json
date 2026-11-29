@@ -14,7 +14,10 @@
     "AllayLivingEntityRenderStateMixin",
     "AllayRendererMixin",
 
-    "ParrotRendererMixin"
+    "ParrotRendererMixin",
+
+    "VillagerRendererMixin",
+    "VillagerRenderStateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

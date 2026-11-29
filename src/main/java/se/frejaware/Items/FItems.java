@@ -7,7 +7,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.references.BlockItemId;
-import net.minecraft.references.ItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
@@ -17,7 +16,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.equipment.*;
-import net.minecraft.world.item.equipment.trim.TrimMaterials;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
@@ -28,7 +26,11 @@ import se.frejaware.Blocks.FBlocks;
 import se.frejaware.Entities.FEntityTypes;
 import se.frejaware.F;
 import se.frejaware.Items.Custom.*;
-import se.frejaware.Shared.FItemTags;
+import se.frejaware.Items.Custom.BoneMeal.FDesertBoneMealItem;
+import se.frejaware.Items.Custom.BoneMeal.FFrostBoneMealItem;
+import se.frejaware.Items.Custom.BoneMeal.FPinkBoneMealItem;
+import se.frejaware.Items.Custom.BoneMeal.FTropicalBoneMealItem;
+import se.frejaware.Tags.FItemTags;
 
 import java.util.List;
 import java.util.Optional;
@@ -44,7 +46,12 @@ public class FItems {
 	public static final ResourceKey<DecoratedPotPattern> BUTTERFLY_PATTERN = ResourceKey.create(Registries.DECORATED_POT_PATTERN, F.id("butterfly"));
 	public static final Item BUTTERFLY_POTTERY_SHERD = registerItem(FItemIds.BUTTERFLY_POTTERY_SHERD, Item::new, new Item.Properties()
 			.rarity(Rarity.UNCOMMON).potPattern(BUTTERFLY_PATTERN));
+
+	// FLOWERS
 	public static final Item PINK_BONE_MEAL = registerItem(FItemIds.PINK_BONE_MEAL, FPinkBoneMealItem::new, new Item.Properties());
+	public static final Item DESERT_BONE_MEAL = registerItem(FItemIds.DESERT_BONE_MEAL, FDesertBoneMealItem::new, new Item.Properties());
+	public static final Item FROST_BONE_MEAL = registerItem(FItemIds.FROST_BONE_MEAL, FFrostBoneMealItem::new, new Item.Properties());
+	public static final Item TROPICAL_BONE_MEAL = registerItem(FItemIds.TROPICAL_BONE_MEAL, FTropicalBoneMealItem::new, new Item.Properties());
 
 	// ENTITIES
 	public static final Item MOOBLOOM_SPAWN_EGG = registerSpawnEgg(FItemIds.MOOBLOOM_SPAWN_EGG, FEntityTypes.MOOBLOOM);
@@ -70,6 +77,15 @@ public class FItems {
 	// ARCTIC
 	public static final Item AQUAMARINE_SHARD = registerItem(FItemIds.AQUAMARINE_SHARD, Item::new, new Item.Properties()
 			.trimMaterial(FTrimMaterials.AQUAMARINE));
+	public static final Item FUR = registerItem(FItemIds.FUR, Item::new, new Item.Properties());
+	public static final Item FUR_HELMET = registerHelmet(FItemIds.FUR_HELMET, FMaterials.FUR_ARMOR_MATERIAL, new Item.Properties());
+	public static final Item FUR_CHESTPLATE = registerChestplate(FItemIds.FUR_CHESTPLATE, FMaterials.FUR_ARMOR_MATERIAL, new Item.Properties());
+	public static final Item FUR_LEGGINGS = registerLeggings(FItemIds.FUR_LEGGINGS, FMaterials.FUR_ARMOR_MATERIAL, new Item.Properties());
+	public static final Item FUR_BOOTS = registerBoots(FItemIds.FUR_BOOTS, FMaterials.FUR_ARMOR_MATERIAL, new Item.Properties());
+	public static final Item FUR_PADDED_CHAINMAIL_HELMET = registerHelmet(FItemIds.FUR_PADDED_CHAINMAIL_HELMET, FMaterials.FUR_PADDED_CHAINMAIL_ARMOR_MATERIAL, new Item.Properties());
+	public static final Item FUR_PADDED_CHAINMAIL_CHESTPLATE = registerChestplate(FItemIds.FUR_PADDED_CHAINMAIL_CHESTPLATE, FMaterials.FUR_PADDED_CHAINMAIL_ARMOR_MATERIAL, new Item.Properties());
+	public static final Item FUR_PADDED_CHAINMAIL_LEGGINGS = registerLeggings(FItemIds.FUR_PADDED_CHAINMAIL_LEGGINGS, FMaterials.FUR_PADDED_CHAINMAIL_ARMOR_MATERIAL, new Item.Properties());
+	public static final Item FUR_PADDED_CHAINMAIL_BOOTS = registerBoots(FItemIds.FUR_PADDED_CHAINMAIL_BOOTS, FMaterials.FUR_PADDED_CHAINMAIL_ARMOR_MATERIAL, new Item.Properties());
 
 	// MUSIC
 	public static final ResourceKey<JukeboxSong> RYM = ResourceKey.create(Registries.JUKEBOX_SONG, F.id("read_your_mind"));
@@ -334,422 +350,156 @@ public class FItems {
 	);
 
 	// TRANSIUM
-	public static final Item TRANSIUM = registerItem(
-			FItemIds.TRANSIUM,
-			Item::new,
-			new Item.Properties()
-					.rarity(Rarity.EPIC)
-	);
-	public static final Item TRANSIUM_DYE = registerItem(
-			FItemIds.TRANSIUM_DYE,
-			Item::new,
-			new Item.Properties()
-					.rarity(Rarity.EPIC)
-	);
+	public static final Item TRANSIUM = registerItem(FItemIds.TRANSIUM, Item::new, new Item.Properties()
+			.rarity(Rarity.EPIC));
+	public static final Item TRANSIUM_DYE = registerItem(FItemIds.TRANSIUM_DYE, Item::new, new Item.Properties()
+			.rarity(Rarity.EPIC));
 
 	// TRANSIUM TOOLS
-	public static final Item TRANSIUM_PICKAXE = registerPickaxe(
-			FItemIds.TRANSIUM_PICKAXE,
-			FMaterials.TRANSIUM_TOOL_MATERIAL,
-			new Item.Properties().rarity(Rarity.EPIC)
-	);
-	public static final Item TRANSIUM_SHOVEL = registerShovel(
-			FItemIds.TRANSIUM_SHOVEL,
-			FMaterials.TRANSIUM_TOOL_MATERIAL,
-			new Item.Properties().rarity(Rarity.EPIC)
-	);
-	public static final Item TRANSIUM_AXE = registerAxe(
-			FItemIds.TRANSIUM_AXE,
-			FMaterials.TRANSIUM_TOOL_MATERIAL,
-			new Item.Properties().rarity(Rarity.EPIC)
-	);
-	public static final Item TRANSIUM_HOE = registerTransiumHoe(
-			FItemIds.TRANSIUM_HOE,
-			FMaterials.TRANSIUM_TOOL_MATERIAL,
-			new Item.Properties().rarity(Rarity.EPIC)
-	);
-	public static final Item TRANSIUM_SWORD = registerSword(
-			FItemIds.TRANSIUM_SWORD,
-			FMaterials.TRANSIUM_TOOL_MATERIAL,
-			new Item.Properties().rarity(Rarity.EPIC)
-	);
-	public static final Item TRANSIUM_SPEAR = registerSpear(
-			FItemIds.TRANSIUM_SPEAR,
-			FMaterials.TRANSIUM_TOOL_MATERIAL,
-			new Item.Properties().rarity(Rarity.EPIC)
-	);
+	public static final Item TRANSIUM_PICKAXE = registerPickaxe(FItemIds.TRANSIUM_PICKAXE, FMaterials.TRANSIUM_TOOL_MATERIAL, new Item.Properties()
+			.rarity(Rarity.EPIC));
+	public static final Item TRANSIUM_SHOVEL = registerShovel(FItemIds.TRANSIUM_SHOVEL, FMaterials.TRANSIUM_TOOL_MATERIAL, new Item.Properties()
+			.rarity(Rarity.EPIC));
+	public static final Item TRANSIUM_AXE = registerAxe(FItemIds.TRANSIUM_AXE, FMaterials.TRANSIUM_TOOL_MATERIAL, new Item.Properties()
+			.rarity(Rarity.EPIC));
+	public static final Item TRANSIUM_HOE = registerTransiumHoe(FItemIds.TRANSIUM_HOE, FMaterials.TRANSIUM_TOOL_MATERIAL, new Item.Properties()
+			.rarity(Rarity.EPIC));
+	public static final Item TRANSIUM_SWORD = registerSword(FItemIds.TRANSIUM_SWORD, FMaterials.TRANSIUM_TOOL_MATERIAL, new Item.Properties()
+			.rarity(Rarity.EPIC));
+	public static final Item TRANSIUM_SPEAR = registerSpear(FItemIds.TRANSIUM_SPEAR, FMaterials.TRANSIUM_TOOL_MATERIAL, new Item.Properties()
+			.rarity(Rarity.EPIC));
 
 	// TRANSIUM ARMOR
-	public static final Item TRANSIUM_HELMET = registerHelmet(
-			FItemIds.TRANSIUM_HELMET,
-			FMaterials.TRANSIUM_ARMOR_MATERIAL,
-			new Item.Properties().rarity(Rarity.EPIC)
-	);
-	public static final Item TRANSIUM_CHESTPLATE = registerChestplate(
-			FItemIds.TRANSIUM_CHESTPLATE,
-			FMaterials.TRANSIUM_ARMOR_MATERIAL,
-			new Item.Properties().rarity(Rarity.EPIC)
-	);
-	public static final Item TRANSIUM_LEGGINGS = registerLeggings(
-			FItemIds.TRANSIUM_LEGGINGS,
-			FMaterials.TRANSIUM_ARMOR_MATERIAL,
-			new Item.Properties().rarity(Rarity.EPIC)
-	);
-	public static final Item TRANSIUM_BOOTS = registerBoots(
-			FItemIds.TRANSIUM_BOOTS,
-			FMaterials.TRANSIUM_ARMOR_MATERIAL,
-			new Item.Properties().rarity(Rarity.EPIC)
-	);
+	public static final Item TRANSIUM_HELMET = registerHelmet(FItemIds.TRANSIUM_HELMET, FMaterials.TRANSIUM_ARMOR_MATERIAL, new Item.Properties()
+			.rarity(Rarity.EPIC));
+	public static final Item TRANSIUM_CHESTPLATE = registerChestplate(FItemIds.TRANSIUM_CHESTPLATE, FMaterials.TRANSIUM_ARMOR_MATERIAL, new Item.Properties()
+			.rarity(Rarity.EPIC));
+	public static final Item TRANSIUM_LEGGINGS = registerLeggings(FItemIds.TRANSIUM_LEGGINGS, FMaterials.TRANSIUM_ARMOR_MATERIAL, new Item.Properties()
+			.rarity(Rarity.EPIC));
+	public static final Item TRANSIUM_BOOTS = registerBoots(FItemIds.TRANSIUM_BOOTS, FMaterials.TRANSIUM_ARMOR_MATERIAL, new Item.Properties()
+			.rarity(Rarity.EPIC));
 
 	// ROSE QUARTZ
-	public static final Item ROSE_QUARTZ = registerItem(
-			FItemIds.ROSE_QUARTZ,
-			Item::new,
-			new Item.Properties()
-					.rarity(Rarity.EPIC)
-	);
-	public static final Item ROSE_QUARTZ_SHARD = registerItem(
-			FItemIds.ROSE_QUARTZ_SHARD,
-			Item::new,
-			new Item.Properties()
-					.trimMaterial(FTrimMaterials.ROSE_QUARTZ)
-					.rarity(Rarity.EPIC)
-	);
-	public static final Item ROSE_QUARTZ_FRAGMENT = registerItem(
-			FItemIds.ROSE_QUARTZ_FRAGMENT,
-			Item::new,
-			new Item.Properties()
-					.rarity(Rarity.EPIC)
-	);
-	public static final Item ROSE_QUARTZ_UPGRADE_SMITHING_TEMPLATE = registerItem(
-			FItemIds.ROSE_QUARTZ_UPGRADE_SMITHING_TEMPLATE,
-			FSmithingTemplateItem::createRoseQuartzUpgradeTemplate,
-			new Item.Properties()
-					.rarity(Rarity.EPIC)
-	);
+	public static final Item ROSE_QUARTZ = registerItem(FItemIds.ROSE_QUARTZ, Item::new, new Item.Properties()
+			.rarity(Rarity.EPIC));
+	public static final Item ROSE_QUARTZ_SHARD = registerItem(FItemIds.ROSE_QUARTZ_SHARD, Item::new, new Item.Properties()
+			.trimMaterial(FTrimMaterials.ROSE_QUARTZ).rarity(Rarity.EPIC));
+	public static final Item ROSE_QUARTZ_FRAGMENT = registerItem(FItemIds.ROSE_QUARTZ_FRAGMENT, Item::new, new Item.Properties()
+			.rarity(Rarity.EPIC));
+	public static final Item ROSE_QUARTZ_UPGRADE_SMITHING_TEMPLATE = registerItem(FItemIds.ROSE_QUARTZ_UPGRADE_SMITHING_TEMPLATE,
+			FSmithingTemplateItem::createRoseQuartzUpgradeTemplate, new Item.Properties().rarity(Rarity.EPIC));
 
 	// ROSE QUARTZ TOOLS
-	public static final Item ROSE_QUARTZ_PICKAXE = registerPickaxe(
-			FItemIds.ROSE_QUARTZ_PICKAXE,
-			FMaterials.ROSE_QUARTZ_TOOL_MATERIAL,
-			new Item.Properties().fireResistant().rarity(Rarity.EPIC)
-	);
-	public static final Item ROSE_QUARTZ_SHOVEL = registerShovel(
-			FItemIds.ROSE_QUARTZ_SHOVEL,
-			FMaterials.ROSE_QUARTZ_TOOL_MATERIAL,
-			new Item.Properties().fireResistant().rarity(Rarity.EPIC)
-	);
-	public static final Item ROSE_QUARTZ_AXE = registerAxe(
-			FItemIds.ROSE_QUARTZ_AXE,
-			FMaterials.ROSE_QUARTZ_TOOL_MATERIAL,
-			new Item.Properties().fireResistant().rarity(Rarity.EPIC)
-	);
-	public static final Item ROSE_QUARTZ_HOE = registerHoe(
-			FItemIds.ROSE_QUARTZ_HOE,
-			FMaterials.ROSE_QUARTZ_TOOL_MATERIAL,
-			new Item.Properties().fireResistant().rarity(Rarity.EPIC)
-	);
-	public static final Item ROSE_QUARTZ_SWORD = registerSword(
-			FItemIds.ROSE_QUARTZ_SWORD,
-			FMaterials.ROSE_QUARTZ_TOOL_MATERIAL,
-			new Item.Properties().fireResistant().rarity(Rarity.EPIC)
-	);
-	public static final Item ROSE_QUARTZ_SPEAR = registerSpear(
-			FItemIds.ROSE_QUARTZ_SPEAR,
-			FMaterials.ROSE_QUARTZ_TOOL_MATERIAL,
-			new Item.Properties().fireResistant().rarity(Rarity.EPIC)
-	);
-	public static final Item ROSE_QUARTZ_SHIELD = registerShield(
-			FItemIds.ROSE_QUARTZ_SHIELD,
-			FItemTags.REPAIRS_ROSE_QUARTZ,
-			1008,
-			new Item.Properties().fireResistant().rarity(Rarity.EPIC)
-	);
+	public static final Item ROSE_QUARTZ_PICKAXE = registerPickaxe(FItemIds.ROSE_QUARTZ_PICKAXE, FMaterials.ROSE_QUARTZ_TOOL_MATERIAL, new Item.Properties()
+			.fireResistant().rarity(Rarity.EPIC));
+	public static final Item ROSE_QUARTZ_SHOVEL = registerShovel(FItemIds.ROSE_QUARTZ_SHOVEL, FMaterials.ROSE_QUARTZ_TOOL_MATERIAL, new Item.Properties()
+			.fireResistant().rarity(Rarity.EPIC));
+	public static final Item ROSE_QUARTZ_AXE = registerAxe(FItemIds.ROSE_QUARTZ_AXE, FMaterials.ROSE_QUARTZ_TOOL_MATERIAL, new Item.Properties()
+			.fireResistant().rarity(Rarity.EPIC));
+	public static final Item ROSE_QUARTZ_HOE = registerHoe(FItemIds.ROSE_QUARTZ_HOE, FMaterials.ROSE_QUARTZ_TOOL_MATERIAL, new Item.Properties()
+			.fireResistant().rarity(Rarity.EPIC));
+	public static final Item ROSE_QUARTZ_SWORD = registerSword(FItemIds.ROSE_QUARTZ_SWORD, FMaterials.ROSE_QUARTZ_TOOL_MATERIAL, new Item.Properties()
+			.fireResistant().rarity(Rarity.EPIC));
+	public static final Item ROSE_QUARTZ_SPEAR = registerSpear(FItemIds.ROSE_QUARTZ_SPEAR, FMaterials.ROSE_QUARTZ_TOOL_MATERIAL, new Item.Properties()
+			.fireResistant().rarity(Rarity.EPIC));
+	public static final Item ROSE_QUARTZ_SHIELD = registerShield(FItemIds.ROSE_QUARTZ_SHIELD, FItemTags.REPAIRS_ROSE_QUARTZ, 1008, new Item.Properties()
+			.fireResistant().rarity(Rarity.EPIC));
 
 	// ROSE QUARTZ ARMOR
-	public static final Item ROSE_QUARTZ_HELMET = registerHelmet(
-			FItemIds.ROSE_QUARTZ_HELMET,
-			FMaterials.ROSE_QUARTZ_ARMOR_MATERIAL,
-			new Item.Properties().fireResistant().rarity(Rarity.EPIC)
-	);
-	public static final Item ROSE_QUARTZ_CHESTPLATE = registerChestplate(
-			FItemIds.ROSE_QUARTZ_CHESTPLATE,
-			FMaterials.ROSE_QUARTZ_ARMOR_MATERIAL,
-			new Item.Properties().fireResistant().rarity(Rarity.EPIC)
-	);
-	public static final Item ROSE_QUARTZ_LEGGINGS = registerLeggings(
-			FItemIds.ROSE_QUARTZ_LEGGINGS,
-			FMaterials.ROSE_QUARTZ_ARMOR_MATERIAL,
-			new Item.Properties().fireResistant().rarity(Rarity.EPIC)
-	);
-	public static final Item ROSE_QUARTZ_BOOTS = registerBoots(
-			FItemIds.ROSE_QUARTZ_BOOTS,
-			FMaterials.ROSE_QUARTZ_ARMOR_MATERIAL,
-			new Item.Properties().fireResistant().rarity(Rarity.EPIC)
-	);
+	public static final Item ROSE_QUARTZ_HELMET = registerHelmet(FItemIds.ROSE_QUARTZ_HELMET, FMaterials.ROSE_QUARTZ_ARMOR_MATERIAL, new Item.Properties()
+			.fireResistant().rarity(Rarity.EPIC));
+	public static final Item ROSE_QUARTZ_CHESTPLATE = registerChestplate(FItemIds.ROSE_QUARTZ_CHESTPLATE, FMaterials.ROSE_QUARTZ_ARMOR_MATERIAL, new Item.Properties()
+			.fireResistant().rarity(Rarity.EPIC));
+	public static final Item ROSE_QUARTZ_LEGGINGS = registerLeggings(FItemIds.ROSE_QUARTZ_LEGGINGS, FMaterials.ROSE_QUARTZ_ARMOR_MATERIAL, new Item.Properties()
+			.fireResistant().rarity(Rarity.EPIC));
+	public static final Item ROSE_QUARTZ_BOOTS = registerBoots(FItemIds.ROSE_QUARTZ_BOOTS, FMaterials.ROSE_QUARTZ_ARMOR_MATERIAL, new Item.Properties()
+			.fireResistant().rarity(Rarity.EPIC));
 
 	// GOLEM SPAWN EGGS
-	public static final Item GOLEM_SPAWN_EGG_AMETHYST = registerItem(
-			FItemIds.GOLEM_SPAWN_EGG_AMETHYST,
-			SpawnEggItem::new,
-			new Item.Properties().spawnEgg(FEntityTypes.GOLEM_AMETHYST)
-	);
-	public static final Item GOLEM_SPAWN_EGG_COAL = registerItem(
-			FItemIds.GOLEM_SPAWN_EGG_COAL,
-			SpawnEggItem::new,
-			new Item.Properties().spawnEgg(FEntityTypes.GOLEM_COAL)
-	);
-	public static final Item GOLEM_SPAWN_EGG_DIAMOND = registerItem(
-			FItemIds.GOLEM_SPAWN_EGG_DIAMOND,
-			SpawnEggItem::new,
-			new Item.Properties().spawnEgg(FEntityTypes.GOLEM_DIAMOND)
-	);
-	public static final Item GOLEM_SPAWN_EGG_EMERALD = registerItem(
-			FItemIds.GOLEM_SPAWN_EGG_EMERALD,
-			SpawnEggItem::new,
-			new Item.Properties().spawnEgg(FEntityTypes.GOLEM_EMERALD)
-	);
-	public static final Item GOLEM_SPAWN_EGG_GOLD = registerItem(
-			FItemIds.GOLEM_SPAWN_EGG_GOLD,
-			SpawnEggItem::new,
-			new Item.Properties().spawnEgg(FEntityTypes.GOLEM_GOLD)
-	);
-	public static final Item GOLEM_SPAWN_EGG_LAPIS = registerItem(
-			FItemIds.GOLEM_SPAWN_EGG_LAPIS,
-			SpawnEggItem::new,
-			new Item.Properties().spawnEgg(FEntityTypes.GOLEM_LAPIS)
-	);
-	public static final Item GOLEM_SPAWN_EGG_NETHERITE = registerItem(
-			FItemIds.GOLEM_SPAWN_EGG_NETHERITE,
-			SpawnEggItem::new,
-			new Item.Properties().spawnEgg(FEntityTypes.GOLEM_NETHERITE)
-	);
-	public static final Item GOLEM_SPAWN_EGG_REDSTONE = registerItem(
-			FItemIds.GOLEM_SPAWN_EGG_REDSTONE,
-			SpawnEggItem::new,
-			new Item.Properties().spawnEgg(FEntityTypes.GOLEM_REDSTONE)
-	);
+	public static final Item GOLEM_SPAWN_EGG_AMETHYST = registerItem(FItemIds.GOLEM_SPAWN_EGG_AMETHYST, SpawnEggItem::new, new Item.Properties().spawnEgg(FEntityTypes.GOLEM_AMETHYST));
+	public static final Item GOLEM_SPAWN_EGG_COAL = registerItem(FItemIds.GOLEM_SPAWN_EGG_COAL, SpawnEggItem::new, new Item.Properties().spawnEgg(FEntityTypes.GOLEM_COAL));
+	public static final Item GOLEM_SPAWN_EGG_DIAMOND = registerItem(FItemIds.GOLEM_SPAWN_EGG_DIAMOND, SpawnEggItem::new, new Item.Properties().spawnEgg(FEntityTypes.GOLEM_DIAMOND));
+	public static final Item GOLEM_SPAWN_EGG_EMERALD = registerItem(FItemIds.GOLEM_SPAWN_EGG_EMERALD, SpawnEggItem::new, new Item.Properties().spawnEgg(FEntityTypes.GOLEM_EMERALD));
+	public static final Item GOLEM_SPAWN_EGG_GOLD = registerItem(FItemIds.GOLEM_SPAWN_EGG_GOLD, SpawnEggItem::new, new Item.Properties().spawnEgg(FEntityTypes.GOLEM_GOLD));
+	public static final Item GOLEM_SPAWN_EGG_LAPIS = registerItem(FItemIds.GOLEM_SPAWN_EGG_LAPIS, SpawnEggItem::new, new Item.Properties().spawnEgg(FEntityTypes.GOLEM_LAPIS));
+	public static final Item GOLEM_SPAWN_EGG_NETHERITE = registerItem(FItemIds.GOLEM_SPAWN_EGG_NETHERITE, SpawnEggItem::new, new Item.Properties().spawnEgg(FEntityTypes.GOLEM_NETHERITE));
+	public static final Item GOLEM_SPAWN_EGG_REDSTONE = registerItem(FItemIds.GOLEM_SPAWN_EGG_REDSTONE, SpawnEggItem::new, new Item.Properties().spawnEgg(FEntityTypes.GOLEM_REDSTONE));
 
 	// ----------------------
 	// FUNCTIONS
 	// ----------------------
 
 	// TOOLS
-	public static Item registerPickaxe(
-			ResourceKey<Item> itemKey,
-			ToolMaterial toolMaterial,
-			Item.Properties settings) {
-		return registerItem(
-				itemKey, Item::new, settings.pickaxe(
-						toolMaterial,
-						1.0F,
-						-2.8F
-				)
-		);
+	public static Item registerPickaxe(ResourceKey<Item> itemKey, ToolMaterial toolMaterial, Item.Properties settings) {
+		return registerItem(itemKey, Item::new, settings.pickaxe(toolMaterial, 1.0F, -2.8F));
 	}
-	public static Item registerShovel(
-			ResourceKey<Item> itemKey,
-			ToolMaterial toolMaterial,
-			Item.Properties settings) {
-		return registerItem(
-				itemKey, Item::new, settings.shovel(
-						toolMaterial,
-						1.5F,
-						-3.0F
-				)
-		);
+	public static Item registerShovel(ResourceKey<Item> itemKey, ToolMaterial toolMaterial, Item.Properties settings) {
+		return registerItem(itemKey, Item::new, settings.shovel(toolMaterial, 1.5F, -3.0F));
 	}
-	public static Item registerAxe(
-			ResourceKey<Item> itemKey,
-			ToolMaterial toolMaterial,
-			Item.Properties settings) {
-		return registerItem(
-				itemKey, Item::new, settings.axe(
-						toolMaterial,
-						5.0F,
-						-3.0F
-				)
-		);
+	public static Item registerAxe(ResourceKey<Item> itemKey, ToolMaterial toolMaterial, Item.Properties settings) {
+		return registerItem(itemKey, Item::new, settings.axe(toolMaterial, 5.0F, -3.0F));
 	}
-	public static Item registerHoe(
-			ResourceKey<Item> itemKey,
-			ToolMaterial toolMaterial,
-			Item.Properties settings) {
-		return registerItem(
-				itemKey, Item::new, settings.hoe(
-						toolMaterial,
-						-3.0F,
-						0.0F
-				)
-		);
+	public static Item registerHoe(ResourceKey<Item> itemKey, ToolMaterial toolMaterial, Item.Properties settings) {
+		return registerItem(itemKey, Item::new, settings.hoe(toolMaterial, -3.0F, 0.0F));
 	}
-	public static Item registerTransiumHoe(
-			ResourceKey<Item> itemKey,
-			ToolMaterial toolMaterial,
-			Item.Properties settings) {
-		return registerItem(
-				itemKey, Item::new, settings.hoe(
-						toolMaterial,
-						0.0F,
-						0.0F
-				)
-		);
+	public static Item registerTransiumHoe(ResourceKey<Item> itemKey, ToolMaterial toolMaterial, Item.Properties settings) {
+		return registerItem(itemKey, Item::new, settings.hoe(toolMaterial, 0.0F, 0.0F));
 	}
-	public static Item registerSword(
-			ResourceKey<Item> itemKey,
-			ToolMaterial toolMaterial,
-			Item.Properties settings) {
-		return registerItem(
-				itemKey, Item::new, settings.sword(
-						toolMaterial,
-						3.0F,
-						-2.4F
-				)
-		);
+	public static Item registerSword(ResourceKey<Item> itemKey, ToolMaterial toolMaterial, Item.Properties settings) {
+		return registerItem(itemKey, Item::new, settings.sword(toolMaterial, 3.0F, -2.4F));
 	}
-	public static Item registerSpear(
-			ResourceKey<Item> itemKey,
-			ToolMaterial toolMaterial,
-			Item.Properties settings) {
-		return registerItem(
-				itemKey, Item::new, settings.spear(
-						toolMaterial,
-						1.15F,
-						1.2F,
-						0.4F,
-						2.5F,
-						9.0F,
-						5.5F,
-						5.1F,
-						8.75F,
-						4.6F
-				)
-		);
+	public static Item registerSpear(ResourceKey<Item> itemKey, ToolMaterial toolMaterial, Item.Properties settings) {
+		return registerItem(itemKey, Item::new, settings.spear(
+				toolMaterial, 1.15F, 1.2F, 0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F
+		));
 	}
-	public static Item registerShield(
-			ResourceKey<Item> itemKey,
-			TagKey<Item> repairableTag,
-			int durability,
-			Item.Properties settings) {
-		return registerItem(
-				itemKey, ShieldItem::new, settings
-						.durability(durability)
-						.component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
-						.repairable(repairableTag)
-						.equippableUnswappable(EquipmentSlot.OFFHAND)
-						.delayedComponent(
-								DataComponents.BLOCKS_ATTACKS,
-								(context) -> new BlocksAttacks(
-										0.25F,
-										1.0F,
-										List.of(new BlocksAttacks.DamageReduction(
-												90.0F,
-												Optional.empty(),
-												0.0F,
-												1.0F
-										)),
-										new BlocksAttacks.ItemDamageFunction(
-												3.0F,
-												1.0F,
-												1.0F
-										),
-										Optional.of(
-												context.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)
-										),
-										Optional.of(SoundEvents.SHIELD_BLOCK),
-										Optional.of(SoundEvents.SHIELD_BREAK)
-								)
-						)
-						.component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK)
+	public static Item registerShield(ResourceKey<Item> itemKey, TagKey<Item> repairableTag, int durability, Item.Properties settings) {
+		return registerItem(itemKey, ShieldItem::new, settings
+				.durability(durability).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY).repairable(repairableTag).equippableUnswappable(EquipmentSlot.OFFHAND)
+				.delayedComponent(DataComponents.BLOCKS_ATTACKS, (context) -> new BlocksAttacks(0.25F, 1.0F,
+						List.of(new BlocksAttacks.DamageReduction(90.0F, Optional.empty(), 0.0F, 1.0F)),
+						new BlocksAttacks.ItemDamageFunction(3.0F, 1.0F, 1.0F),
+						Optional.of(context.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)), Optional.of(SoundEvents.SHIELD_BLOCK), Optional.of(SoundEvents.SHIELD_BREAK)
+				)).component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK)
 		);
 	}
 
 	// ARMOR
-	public static Item registerHelmet(
-			ResourceKey<Item> itemKey,
-			ArmorMaterial armorMaterial,
-			Item.Properties settings) {
-		return registerItem(
-				itemKey, Item::new, settings.humanoidArmor(
-						armorMaterial,
-						ArmorType.HELMET
-				)
-		);
+	public static Item registerHelmet(ResourceKey<Item> itemKey, ArmorMaterial armorMaterial, Item.Properties settings) {
+		return registerItem(itemKey, Item::new, settings.humanoidArmor(armorMaterial, ArmorType.HELMET));
 	}
-	public static Item registerChestplate(
-			ResourceKey<Item> itemKey,
-			ArmorMaterial armorMaterial,
-			Item.Properties settings) {
-		return registerItem(
-				itemKey, Item::new, settings.humanoidArmor(
-						armorMaterial,
-						ArmorType.CHESTPLATE
-				)
-		);
+	public static Item registerChestplate(ResourceKey<Item> itemKey, ArmorMaterial armorMaterial, Item.Properties settings) {
+		return registerItem(itemKey, Item::new, settings.humanoidArmor(armorMaterial, ArmorType.CHESTPLATE));
 	}
-	public static Item registerLeggings(
-			ResourceKey<Item> itemKey,
-			ArmorMaterial armorMaterial,
-			Item.Properties settings) {
-		return registerItem(
-				itemKey, Item::new, settings.humanoidArmor(
-						armorMaterial,
-						ArmorType.LEGGINGS
-				)
-		);
+	public static Item registerLeggings(ResourceKey<Item> itemKey, ArmorMaterial armorMaterial, Item.Properties settings) {
+		return registerItem(itemKey, Item::new, settings.humanoidArmor(armorMaterial, ArmorType.LEGGINGS));
 	}
-	public static Item registerBoots(
-			ResourceKey<Item> itemKey,
-			ArmorMaterial armorMaterial,
-			Item.Properties settings) {
-		return registerItem(
-				itemKey, Item::new, settings.humanoidArmor(
-						armorMaterial,
-						ArmorType.BOOTS
-				)
-		);
+	public static Item registerBoots(ResourceKey<Item> itemKey, ArmorMaterial armorMaterial, Item.Properties settings) {
+		return registerItem(itemKey, Item::new, settings.humanoidArmor(armorMaterial, ArmorType.BOOTS));
 	}
 
 	// ----------------------
 	// REGISTER
 	// ----------------------
 
-	public static Item registerItem(
-			ResourceKey<Item> itemKey,
-			Function<Item.Properties, Item> itemFactory,
-			Item.Properties settings) {
+	public static Item registerItem(ResourceKey<Item> itemKey, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
 		Item item = itemFactory.apply(settings.setId(itemKey));
-
 		if (item instanceof BlockItem blockItem) {
 			blockItem.registerBlocks(Item.BY_BLOCK, item);
 		}
-
 		Registry.register(BuiltInRegistries.ITEM, itemKey, item);
-
 		return item;
 	}
 
-	private static Item registerItem(
-			final BlockItemId id,
-			final Function<Item.Properties, Item> itemFactory,
-			final Item.Properties properties) {
+	private static Item registerItem(final BlockItemId id, final Function<Item.Properties, Item> itemFactory, final Item.Properties properties) {
 		return registerItem(id.item(), itemFactory, properties);
 	}
 
-	private static Item registerBlock(
-			final BlockItemId id,
-			final Block block,
-			final BiFunction<Block, Item.Properties, Item> itemFactory,
-			final Item.Properties properties) {
-		return registerItem(id.item(),
-				(p) -> itemFactory.apply(block, p),
-				properties.useBlockDescriptionPrefix()
-						.requiredFeatures(block.requiredFeatures())
-		);
+	private static Item registerBlock(final BlockItemId id, final Block block, final BiFunction<Block, Item.Properties, Item> itemFactory, final Item.Properties properties) {
+		return registerItem(id.item(), (p) -> itemFactory.apply(block, p), properties.useBlockDescriptionPrefix().requiredFeatures(block.requiredFeatures()));
 	}
 
-	private static Function<Item.Properties, Item> createBlockItemWithCustomItemName(
-			final Block block) {
+	private static Function<Item.Properties, Item> createBlockItemWithCustomItemName(final Block block) {
 		return (p) -> new BlockItem(block, p.useItemDescriptionPrefix());
 	}
 
@@ -758,16 +508,15 @@ public class FItems {
 	}
 
 	public static void init() {
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
-				.register(creativeTab -> {
-					creativeTab.accept(FItems.GOLEM_SPAWN_EGG_AMETHYST);
-					creativeTab.accept(FItems.GOLEM_SPAWN_EGG_COAL);
-					creativeTab.accept(FItems.GOLEM_SPAWN_EGG_DIAMOND);
-					creativeTab.accept(FItems.GOLEM_SPAWN_EGG_EMERALD);
-					creativeTab.accept(FItems.GOLEM_SPAWN_EGG_GOLD);
-					creativeTab.accept(FItems.GOLEM_SPAWN_EGG_LAPIS);
-					creativeTab.accept(FItems.GOLEM_SPAWN_EGG_NETHERITE);
-					creativeTab.accept(FItems.GOLEM_SPAWN_EGG_REDSTONE);
-				});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output -> {
+			output.accept(FItems.GOLEM_SPAWN_EGG_AMETHYST);
+			output.accept(FItems.GOLEM_SPAWN_EGG_COAL);
+			output.accept(FItems.GOLEM_SPAWN_EGG_DIAMOND);
+			output.accept(FItems.GOLEM_SPAWN_EGG_EMERALD);
+			output.accept(FItems.GOLEM_SPAWN_EGG_GOLD);
+			output.accept(FItems.GOLEM_SPAWN_EGG_LAPIS);
+			output.accept(FItems.GOLEM_SPAWN_EGG_NETHERITE);
+			output.accept(FItems.GOLEM_SPAWN_EGG_REDSTONE);
+		});
 	}
 }

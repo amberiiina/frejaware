@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bone_meal",
+    "minecraft:snow_block",
+    "frejaware:snowbell"
+  ],
+  "result": {
+    "id": "frejaware:frost_bone_meal"
+  }
+}

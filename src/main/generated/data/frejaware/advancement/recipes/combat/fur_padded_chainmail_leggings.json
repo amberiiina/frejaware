@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fur_leggings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frejaware:fur_leggings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "frejaware:fur_padded_chainmail_leggings"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fur_leggings"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "frejaware:fur_padded_chainmail_leggings"
+    ]
+  }
+}

@@ -16,12 +16,8 @@ import se.frejaware.client.Model.Cod.CodVariants;
 
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingEntityRendererMixin {
-	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V",
-			at = @At("TAIL"))
-	private void frejaware$extract(
-			LivingEntity entity,
-			LivingEntityRenderState state,
-			float partialTick, CallbackInfo ci) {
+	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V", at = @At("TAIL"))
+	private void frejaware$extract(LivingEntity entity, LivingEntityRenderState state, float partialTick, CallbackInfo ci) {
 		if (entity instanceof Cod) {
 			((CodVariantHolder) state).frejaware$setVariant(
 					CodVariants.pick(entity.getUUID())

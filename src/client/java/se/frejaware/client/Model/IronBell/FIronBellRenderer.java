@@ -12,7 +12,7 @@ import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
-import se.frejaware.Blocks.Custom.FIronBellBlockEntity;
+import se.frejaware.Blocks.Custom.IronBell.FIronBellBlockEntity;
 import se.frejaware.F;
 import se.frejaware.client.Model.FModelLayers;
 

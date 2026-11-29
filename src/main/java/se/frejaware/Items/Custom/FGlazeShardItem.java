@@ -14,7 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.level.Level;
-import se.frejaware.Entities.Custom.FGlazeShard;
+import se.frejaware.Entities.Custom.Arctic.FGlazeShard;
 
 public class FGlazeShardItem extends Item implements ProjectileItem {
 	public static final float PROJECTILE_SHOOT_POWER = 1.5F;

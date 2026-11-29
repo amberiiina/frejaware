@@ -1,0 +1,41 @@
+{
+  "parent": "frejaware:frejaware/arctic",
+  "criteria": {
+    "fur_armor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frejaware:fur_helmet"
+          },
+          {
+            "items": "frejaware:fur_chestplate"
+          },
+          {
+            "items": "frejaware:fur_leggings"
+          },
+          {
+            "items": "frejaware:fur_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.frejaware.cover_me_in_fur.description"
+    },
+    "icon": {
+      "id": "frejaware:fur_chestplate"
+    },
+    "title": {
+      "translate": "advancements.frejaware.cover_me_in_fur.title"
+    }
+  },
+  "requirements": [
+    [
+      "fur_armor"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

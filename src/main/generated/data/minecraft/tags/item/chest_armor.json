@@ -1,6 +1,8 @@
 {
   "values": [
-    "frejaware:rose_quartz_chestplate",
-    "frejaware:transium_chestplate"
+    "frejaware:fur_chestplate",
+    "frejaware:fur_padded_chainmail_chestplate",
+    "frejaware:transium_chestplate",
+    "frejaware:rose_quartz_chestplate"
   ]
 }

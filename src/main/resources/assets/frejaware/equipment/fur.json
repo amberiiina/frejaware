@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "frejaware:fur"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "frejaware:fur"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "frejaware:fur"
+      }
+    ]
+  }
+}

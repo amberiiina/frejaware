@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/flowerbed_2",
+  "textures": {
+    "flowerbed": "frejaware:block/pastel_green_petals",
+    "stem": "frejaware:block/pastel_green_petals_stem"
+  }
+}

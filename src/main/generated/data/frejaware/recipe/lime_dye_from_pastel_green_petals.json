@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "frejaware:pastel_green_petals"
+  ],
+  "result": {
+    "id": "minecraft:lime_dye"
+  }
+}
