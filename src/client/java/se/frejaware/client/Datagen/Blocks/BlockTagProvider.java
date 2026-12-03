@@ -21,39 +21,40 @@ public class BlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 	protected void addTags(HolderLookup.Provider registries) {
 		try {
 			// MOLLY
-			builder(BlockTags.CROPS)
-					.add(FBlockItemIds.PINEAPPLE_CROP);
-			builder(BlockTags.MAINTAINS_FARMLAND)
-					.add(FBlockItemIds.PINEAPPLE_CROP);
-			builder(BlockTags.WASHED_AWAY_BY_FLUIDS)
-					.add(FBlockItemIds.PINEAPPLE_CROP);
+			builder(BlockTags.CROPS).add(FBlockItemIds.PINEAPPLE_CROP);
+			builder(BlockTags.MAINTAINS_FARMLAND).add(FBlockItemIds.PINEAPPLE_CROP);
+			builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(FBlockItemIds.PINEAPPLE_CROP);
 
-			builder(BlockTags.BLOCKS_MOTION_NO_LEAVES)
-					.add(FBlockItemIds.IRON_BELL);
-			builder(BlockTags.MINEABLE_WITH_PICKAXE)
-					.add(FBlockItemIds.IRON_BELL);
-			builder(BlockTags.REPLACEABLE_BY_TREES)
-					.add(BlockItemIds.SNOW);
+			builder(BlockTags.BLOCKS_MOTION_NO_LEAVES).add(FBlockItemIds.IRON_BELL);
+			builder(BlockTags.MINEABLE_WITH_PICKAXE).add(FBlockItemIds.IRON_BELL);
+			builder(BlockTags.REPLACEABLE_BY_TREES).add(BlockItemIds.SNOW);
 
-			builder(BlockTags.BLOCKS_MOTION_NO_LEAVES)
-					.add(FBlockItemIds.CHERRY_JUKEBOX);
-			builder(BlockTags.MINEABLE_WITH_PICKAXE)
-					.add(FBlockItemIds.CHERRY_JUKEBOX);
+			builder(BlockTags.BLOCKS_MOTION_NO_LEAVES).add(FBlockItemIds.CHERRY_JUKEBOX);
+			builder(BlockTags.MINEABLE_WITH_PICKAXE).add(FBlockItemIds.CHERRY_JUKEBOX);
 
-			builder(BlockTags.BLOCKS_MOTION_NO_LEAVES)
-					.add(FBlockItemIds.DRY_CACTUS);
-			builder(BlockTags.DANGEROUS_FOR_TELEPORTATION)
-					.add(FBlockItemIds.DRY_CACTUS);
-			builder(BlockTags.ENDERMAN_HOLDABLE)
-					.add(FBlockItemIds.DRY_CACTUS);
-			builder(BlockTags.HAPPY_GHAST_AVOIDS)
-					.add(FBlockItemIds.DRY_CACTUS);
-			builder(BlockTags.SUPPORT_OVERRIDE_CACTUS_FLOWER)
-					.add(FBlockItemIds.DRY_CACTUS);
+			builder(BlockTags.BLOCKS_MOTION_NO_LEAVES).add(FBlockItemIds.DRY_CACTUS);
+			builder(BlockTags.DANGEROUS_FOR_TELEPORTATION).add(FBlockItemIds.DRY_CACTUS);
+			builder(BlockTags.ENDERMAN_HOLDABLE).add(FBlockItemIds.DRY_CACTUS);
+			builder(BlockTags.HAPPY_GHAST_AVOIDS).add(FBlockItemIds.DRY_CACTUS);
+			builder(BlockTags.SUPPORT_OVERRIDE_CACTUS_FLOWER).add(FBlockItemIds.DRY_CACTUS);
 
 			// BLOM
-			builder(FBlockTags.SUPPORTS_SNOW_VEGETATION)
-					.add(BlockItemIds.SNOW_BLOCK);
+			builder(BlockTags.EDIBLE_FOR_SHEEP)
+					.add(FBlockItemIds.SMALL_FERN);
+			builder(BlockTags.REPLACEABLE)
+					.add(FBlockItemIds.SMALL_FERN)
+					.add(FBlockItemIds.MEDIUM_GRASS);
+			builder(BlockTags.REPLACEABLE_BY_MUSHROOMS)
+					.add(FBlockItemIds.SMALL_FERN)
+					.add(FBlockItemIds.MEDIUM_GRASS);
+			builder(BlockTags.REPLACEABLE_BY_TREES)
+					.add(FBlockItemIds.SMALL_FERN)
+					.add(FBlockItemIds.MEDIUM_GRASS);
+			builder(BlockTags.WASHED_AWAY_BY_FLUIDS)
+					.add(FBlockItemIds.SMALL_FERN)
+					.add(FBlockItemIds.MEDIUM_GRASS);
+
+			builder(FBlockTags.SUPPORTS_SNOW_VEGETATION).add(BlockItemIds.SNOW_BLOCK);
 
 			builder(FBlockTags.PINK_BONE_MEAL)
 					.add(FBlockItemIds.WHITE_ORCHID)
@@ -69,6 +70,7 @@ public class BlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 					.add(FBlockItemIds.WHITE_PETALS)
 
 					.add(FBlockItemIds.ROUND_BUSH)
+					.add(FBlockItemIds.SMALL_FERN)
 
 					.add(FBlockItemIds.PINKBERRY_CROP)
 
@@ -95,6 +97,8 @@ public class BlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 					.add(FBlockItemIds.YELLOW_HIBISCUS)
 
 					.add(FBlockItemIds.ROUND_BUSH)
+					.add(FBlockItemIds.SMALL_FERN)
+					.add(FBlockItemIds.MEDIUM_GRASS)
 
 					.add(BlockItemIds.TORCHFLOWER_CROP)
 					.add(BlockItemIds.PITCHER_CROP)
@@ -135,6 +139,7 @@ public class BlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 					.add(FBlockIds.POTTED_BROWN_SUCCULENT)
 					.add(FBlockIds.POTTED_YELLOW_SUCCULENT)
 
+					.add(FBlockIds.POTTED_SMALL_FERN)
 					.add(FBlockIds.POTTED_DRY_CACTUS);
 			builder(FBlockTags.SMALL_FLOWERS)
 					.add(FBlockItemIds.WHITE_ORCHID)
@@ -163,24 +168,13 @@ public class BlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 					.add(FBlockItemIds.WHITE_CACTUS_FLOWER)
 					.add(FBlockItemIds.YELLOW_CACTUS_FLOWER);
 
-			builder(BlockTags.SMALL_FLOWERS)
-					.addTag(FBlockTags.SMALL_FLOWERS);
-			builder(BlockTags.FLOWER_POTS)
-					.addTag(FBlockTags.POTTED_FLOWERS);
-			builder(BlockTags.WASHED_AWAY_BY_FLUIDS)
-					.addTag(FBlockTags.SMALL_FLOWERS);
-
-			builder(BlockTags.ENDERMAN_HOLDABLE)
-					.addTag(FBlockTags.NON_POT_FLOWERS);
-			builder(BlockTags.WALL_POST_OVERRIDE)
-					.addTag(FBlockTags.NON_POT_FLOWERS);
-
-			builder(BlockTags.BEE_ATTRACTIVE)
-					.addTag(FBlockTags.SMALL_FLOWERS)
-					.addTag(FBlockTags.NON_POT_FLOWERS);
-			builder(BlockTags.FLOWERS)
-					.addTag(FBlockTags.SMALL_FLOWERS)
-					.addTag(FBlockTags.NON_POT_FLOWERS);
+			builder(BlockTags.SMALL_FLOWERS).addTag(FBlockTags.SMALL_FLOWERS);
+			builder(BlockTags.FLOWER_POTS).addTag(FBlockTags.POTTED_FLOWERS);
+			builder(BlockTags.WASHED_AWAY_BY_FLUIDS).addTag(FBlockTags.SMALL_FLOWERS);
+			builder(BlockTags.ENDERMAN_HOLDABLE).addTag(FBlockTags.NON_POT_FLOWERS);
+			builder(BlockTags.WALL_POST_OVERRIDE).addTag(FBlockTags.NON_POT_FLOWERS);
+			builder(BlockTags.BEE_ATTRACTIVE).addTag(FBlockTags.SMALL_FLOWERS).addTag(FBlockTags.NON_POT_FLOWERS);
+			builder(BlockTags.FLOWERS).addTag(FBlockTags.SMALL_FLOWERS).addTag(FBlockTags.NON_POT_FLOWERS);
 
 			// ARCTIC
 			builder(BlockTags.BLOCKS_MOTION_NO_LEAVES)

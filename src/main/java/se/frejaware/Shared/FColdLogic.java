@@ -50,7 +50,7 @@ public class FColdLogic {
 		if (protectivePieces(player) == PER_PIECE * 4) mult -= 0.5f; // if full set => -0.5x
 
 		float change = RATE * mult;
-		value = Math.min(1.0f, value + change);
+		value = Math.clamp(value + change, 0.0f, 1.0f);
 		player.setAttached(FAttachments.COLD, value);
 
 		// freezing effect
@@ -77,9 +77,9 @@ public class FColdLogic {
 
 		// swap for fur armor
 		if (player.getItemBySlot(EquipmentSlot.HEAD).is(FItems.FUR_HELMET) || player.getItemBySlot(EquipmentSlot.HEAD).is(FItems.FUR_PADDED_CHAINMAIL_HELMET)) value += PER_PIECE;
-		if (player.getItemBySlot(EquipmentSlot.HEAD).is(FItems.FUR_CHESTPLATE) || player.getItemBySlot(EquipmentSlot.HEAD).is(FItems.FUR_PADDED_CHAINMAIL_CHESTPLATE)) value += PER_PIECE;
-		if (player.getItemBySlot(EquipmentSlot.HEAD).is(FItems.FUR_LEGGINGS) || player.getItemBySlot(EquipmentSlot.HEAD).is(FItems.FUR_PADDED_CHAINMAIL_LEGGINGS)) value += PER_PIECE;
-		if (player.getItemBySlot(EquipmentSlot.HEAD).is(FItems.FUR_BOOTS) || player.getItemBySlot(EquipmentSlot.HEAD).is(FItems.FUR_PADDED_CHAINMAIL_BOOTS)) value += PER_PIECE;
+		if (player.getItemBySlot(EquipmentSlot.HEAD).is(FItems.FUR_CHESTPLATE) || player.getItemBySlot(EquipmentSlot.CHEST).is(FItems.FUR_PADDED_CHAINMAIL_CHESTPLATE)) value += PER_PIECE;
+		if (player.getItemBySlot(EquipmentSlot.HEAD).is(FItems.FUR_LEGGINGS) || player.getItemBySlot(EquipmentSlot.LEGS).is(FItems.FUR_PADDED_CHAINMAIL_LEGGINGS)) value += PER_PIECE;
+		if (player.getItemBySlot(EquipmentSlot.HEAD).is(FItems.FUR_BOOTS) || player.getItemBySlot(EquipmentSlot.FEET).is(FItems.FUR_PADDED_CHAINMAIL_BOOTS)) value += PER_PIECE;
 
 		return value;
 	}

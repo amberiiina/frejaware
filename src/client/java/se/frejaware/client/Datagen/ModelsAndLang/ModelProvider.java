@@ -97,9 +97,12 @@ public class ModelProvider extends FabricModelProvider {
 			blockGen.createFlowerBed(FBlocks.PURPLE_PETALS);
 			blockGen.createFlowerBed(FBlocks.PASTEL_GREEN_PETALS);
 
-			//blockGen.createPlantWithDefaultItem(FBlocks.ROUND_BUSH, FBlocks.POTTED_ROUND_BUSH, BlockModelGenerators.PlantType.NOT_TINTED);
+			// don't forget to add tinted blocks to FClient!!!
 			blockGen.createCrossBlock(FBlocks.ROUND_BUSH, BlockModelGenerators.PlantType.TINTED);
 			blockGen.createItemWithGrassTint(FBlocks.ROUND_BUSH);
+			blockGen.createPlant(FBlocks.SMALL_FERN, FBlocks.POTTED_SMALL_FERN, BlockModelGenerators.PlantType.TINTED);
+			blockGen.createItemWithGrassTint(FBlocks.SMALL_FERN);
+			blockGen.createTintedDoublePlant(FBlocks.MEDIUM_GRASS);
 			blockGen.createNonTemplateModelBlock(FBlocks.DRY_CACTUS);
 			blockGen.createNonTemplateModelBlock(FBlocks.POTTED_DRY_CACTUS);
 
@@ -228,7 +231,11 @@ public class ModelProvider extends FabricModelProvider {
 			itemGen.generateFlatItem(FItems.AQUAMARINE_SHARD, ModelTemplates.FLAT_ITEM);
 			itemGen.generateFlatItem(FItems.FUR, ModelTemplates.FLAT_ITEM);
 			itemGen.generateTrimmableArmorSet(FItems.FUR_HELMET, FItems.FUR_CHESTPLATE, FItems.FUR_LEGGINGS, FItems.FUR_BOOTS, false, Map.of());
-			itemGen.generateTrimmableArmorSet(FItems.FUR_PADDED_CHAINMAIL_HELMET, FItems.FUR_PADDED_CHAINMAIL_CHESTPLATE, FItems.FUR_PADDED_CHAINMAIL_LEGGINGS, FItems.FUR_PADDED_CHAINMAIL_BOOTS, false, Map.of());
+			itemGen.generateTrimmableArmorSet(
+					FItems.FUR_PADDED_CHAINMAIL_HELMET, FItems.FUR_PADDED_CHAINMAIL_CHESTPLATE,
+					FItems.FUR_PADDED_CHAINMAIL_LEGGINGS, FItems.FUR_PADDED_CHAINMAIL_BOOTS,
+					false, Map.of()
+			);
 
 			// MUSIC
 			itemGen.generateFlatItem(FItems.MUSIC_DISC_RYM, ModelTemplates.FLAT_ITEM);
@@ -316,9 +323,14 @@ public class ModelProvider extends FabricModelProvider {
 			ModelTemplate shieldTemplate = new ModelTemplate(Optional.of(vanillaShieldModelLocation), Optional.empty(), TextureSlot.PARTICLE);
 			shieldTemplate.create(modelLocation, TextureMapping.singleSlot(TextureSlot.PARTICLE, new Material(ModelLocationUtils.getModelLocation(Blocks.CHERRY_PLANKS))), itemGen.modelOutput);
 			ModelTemplate blockingShieldTemplate = new ModelTemplate(Optional.of(vanillaShieldModelLocation.withSuffix("_blocking")), Optional.empty(), TextureSlot.PARTICLE);
-			blockingShieldTemplate.create(modelLocation.withSuffix("_blocking"), TextureMapping.singleSlot(TextureSlot.PARTICLE, new Material(ModelLocationUtils.getModelLocation(Blocks.CHERRY_PLANKS))), itemGen.modelOutput);
-			FRoseQuartzShieldSpecialRenderer.Unbaked specialRenderer = new FRoseQuartzShieldSpecialRenderer.Unbaked(F.id("rose_quartz_shield_base"), F.id("rose_quartz_shield_base_nopattern"));
-			itemGen.itemModelOutput.accept(FItems.ROSE_QUARTZ_SHIELD, ItemModelUtils.conditional(FRoseQuartzShieldSpecialRenderer.DEFAULT_TRANSFORMATION, ItemModelUtils.isUsingItem(), ItemModelUtils.specialModel(modelLocation.withSuffix("_blocking"), specialRenderer), ItemModelUtils.specialModel(modelLocation, specialRenderer)));
+			blockingShieldTemplate.create(modelLocation.withSuffix("_blocking"), TextureMapping.singleSlot(
+					TextureSlot.PARTICLE, new Material(ModelLocationUtils.getModelLocation(Blocks.CHERRY_PLANKS))), itemGen.modelOutput
+			);
+			FRoseQuartzShieldSpecialRenderer.Unbaked specialRenderer = new FRoseQuartzShieldSpecialRenderer.Unbaked(F.id("rose_quartz_shield_base"),F.id("rose_quartz_shield_base_nopattern"));
+			itemGen.itemModelOutput.accept(FItems.ROSE_QUARTZ_SHIELD, ItemModelUtils.conditional(
+					FRoseQuartzShieldSpecialRenderer.DEFAULT_TRANSFORMATION, ItemModelUtils.isUsingItem(),
+					ItemModelUtils.specialModel(modelLocation.withSuffix("_blocking"), specialRenderer), ItemModelUtils.specialModel(modelLocation, specialRenderer)
+			));
 
 			itemGen.generateTrimmableArmorSet(FItems.ROSE_QUARTZ_HELMET, FItems.ROSE_QUARTZ_CHESTPLATE, FItems.ROSE_QUARTZ_LEGGINGS, FItems.ROSE_QUARTZ_BOOTS, false, Map.of());
 
@@ -357,7 +369,10 @@ public class ModelProvider extends FabricModelProvider {
 		MultiVariant[] rot = new MultiVariant[4];
 		MultiVariant[] att = new MultiVariant[4];
 		ModelTemplate[] rotT = {ModelTemplates.HANGING_SIGN_ROT_0, ModelTemplates.HANGING_SIGN_ROT_1, ModelTemplates.HANGING_SIGN_ROT_2, ModelTemplates.HANGING_SIGN_ROT_3};
-		ModelTemplate[] attT = {ModelTemplates.ATTACHED_HANGING_SIGN_ROT_0, ModelTemplates.ATTACHED_HANGING_SIGN_ROT_1, ModelTemplates.ATTACHED_HANGING_SIGN_ROT_2, ModelTemplates.ATTACHED_HANGING_SIGN_ROT_3};
+		ModelTemplate[] attT = {
+				ModelTemplates.ATTACHED_HANGING_SIGN_ROT_0, ModelTemplates.ATTACHED_HANGING_SIGN_ROT_1,
+				ModelTemplates.ATTACHED_HANGING_SIGN_ROT_2, ModelTemplates.ATTACHED_HANGING_SIGN_ROT_3
+		};
 		for (int i = 0; i < 4; i++) {
 			rot[i] = BlockModelGenerators.plainVariant(rotT[i].create(ModelLocationUtils.getModelLocation(hanging, "_rot_" + i), mapping, gen.modelOutput));
 			att[i] = BlockModelGenerators.plainVariant(attT[i].create(ModelLocationUtils.getModelLocation(hanging, "_attached_rot_" + i), mapping, gen.modelOutput));

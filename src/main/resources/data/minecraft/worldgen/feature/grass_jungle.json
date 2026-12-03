@@ -4,19 +4,45 @@
     "type": "minecraft:weighted",
     "entries": [
       {
+        "data": "minecraft:tall_grass",
+        "weight": 4
+      },
+      {
+        "data": "frejaware:medium_grass",
+        "weight": 4
+      },
+      {
         "data": "minecraft:short_grass",
-        "weight": 12
+        "weight": 4
       },
       {
         "data": "minecraft:fern",
         "weight": 4
       },
       {
+        "data": "frejaware:small_fern",
+        "weight": 4
+      },
+
+      {
+        "data": "frejaware:round_bush",
+        "weight": 3
+      },
+
+      {
         "data": "frejaware:yellow_hibiscus",
-        "weight": 1
+        "weight": 2
       },
       {
         "data": "frejaware:white_hibiscus",
+        "weight": 2
+      },
+      {
+        "data": "minecraft:torchflower",
+        "weight": 1
+      },
+      {
+        "data": "minecraft:pitcher_plant",
         "weight": 1
       }
     ]

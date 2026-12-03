@@ -54,8 +54,6 @@ public class FBlockItemIds {
 	public static final BlockItemId FROSTBLOOM = create("frostbloom");
 	public static final BlockItemId SNOWBELL = create("snowbell");
 
-	public static final BlockItemId WHITE_CACTUS_FLOWER = create("white_cactus_flower");
-	public static final BlockItemId YELLOW_CACTUS_FLOWER = create("yellow_cactus_flower");
 	public static final BlockItemId WHITE_ALLIUM = create("white_allium");
 	public static final BlockItemId PINK_CARNATION = create("pink_carnation");
 	public static final BlockItemId WHITE_CARNATION = create("white_carnation");
@@ -65,6 +63,9 @@ public class FBlockItemIds {
 	public static final BlockItemId PINK_CORNFLOWER = create("pink_cornflower");
 	public static final BlockItemId WHITE_CORNFLOWER = create("white_cornflower");
 	public static final BlockItemId REGENERATION_ROSE = create("regeneration_rose");
+
+	public static final BlockItemId WHITE_CACTUS_FLOWER = create("white_cactus_flower");
+	public static final BlockItemId YELLOW_CACTUS_FLOWER = create("yellow_cactus_flower");
 
 	public static final BlockItemId BLUE_SUCCULENT = create("blue_succulent");
 	public static final BlockItemId RED_SUCCULENT = create("red_succulent");
@@ -80,6 +81,8 @@ public class FBlockItemIds {
 	public static final BlockItemId PASTEL_GREEN_PETALS = create("pastel_green_petals");
 
 	public static final BlockItemId ROUND_BUSH = create("round_bush");
+	public static final BlockItemId SMALL_FERN = create("small_fern");
+	public static final BlockItemId MEDIUM_GRASS = create("medium_grass");
 	public static final BlockItemId DRY_CACTUS = create("dry_cactus");
 
 	// FOOD

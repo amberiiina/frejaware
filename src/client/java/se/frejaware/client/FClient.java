@@ -106,7 +106,7 @@ public class FClient implements ClientModInitializer {
 			public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
 				return ARGB.opaque(BiomeColors.getAverageFoliageColor(level, pos));
 			}
-		}), FBlocks.ROUND_BUSH);
+		}), FBlocks.ROUND_BUSH, FBlocks.SMALL_FERN, FBlocks.MEDIUM_GRASS);
 	}
 
 	private static void registerGolem(EntityType<FGolem> type, String material) {

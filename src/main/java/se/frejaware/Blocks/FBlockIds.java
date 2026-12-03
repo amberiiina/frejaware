@@ -44,6 +44,7 @@ public class FBlockIds {
 	public static final ResourceKey<Block> POTTED_BROWN_SUCCULENT = create("potted_brown_succulent");
 	public static final ResourceKey<Block> POTTED_YELLOW_SUCCULENT = create("potted_yellow_succulent");
 
+	public static final ResourceKey<Block> POTTED_SMALL_FERN = create("potted_small_fern");
 	public static final ResourceKey<Block> POTTED_DRY_CACTUS = create("potted_dry_cactus");
 
 	// BLUE_SPRUCE

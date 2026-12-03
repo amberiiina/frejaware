@@ -59,6 +59,8 @@ public abstract class SplashMixin {
 		splash(list, "UwU");
 		splash(list, "Also try our bodies!");
 		splash(list, "Show me that cock");
+		splash(list, "Dommy Mommy!");
+		splash(list, "Good Boy (or girl)!");
 
 		splash(list, "Also try Ark!");
 		splash(list, "Also try Dressmaker!");

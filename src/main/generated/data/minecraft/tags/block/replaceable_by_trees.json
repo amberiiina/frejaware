@@ -1,5 +1,7 @@
 {
   "values": [
-    "minecraft:snow"
+    "minecraft:snow",
+    "frejaware:small_fern",
+    "frejaware:medium_grass"
   ]
 }

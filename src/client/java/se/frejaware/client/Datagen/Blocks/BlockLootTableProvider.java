@@ -107,7 +107,9 @@ public class BlockLootTableProvider extends FabricBlockLootSubProvider {
 			add(FBlocks.LIGHT_BLUE_PETALS, createSegmentedBlockDrops(FBlocks.LIGHT_BLUE_PETALS));
 			add(FBlocks.PASTEL_GREEN_PETALS, createSegmentedBlockDrops(FBlocks.PASTEL_GREEN_PETALS));
 
-			dropSelf(FBlocks.ROUND_BUSH);
+			add(FBlocks.ROUND_BUSH, this::createShearsOrSilkTouchOnlyDrop);
+			add(FBlocks.SMALL_FERN, this::createGrassDrops);
+			add(FBlocks.MEDIUM_GRASS, block -> createDoublePlantWithSeedDrops(block, Blocks.SHORT_GRASS));
 			dropSelf(FBlocks.DRY_CACTUS);
 
 			// FOOD

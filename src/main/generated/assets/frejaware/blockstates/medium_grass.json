@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "frejaware:block/medium_grass_bottom"
+    },
+    "half=upper": {
+      "model": "frejaware:block/medium_grass_top"
+    }
+  }
+}

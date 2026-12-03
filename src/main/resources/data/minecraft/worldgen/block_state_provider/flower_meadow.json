@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:dual_noise",
+  "noise": {
+    "base_amplitude": 0.955388882960065,
+    "base_octave": -3
+  },
+  "scale": 1.0,
+  "seed": 2345,
+  "slow_noise": {
+    "base_amplitude": 0.955388882960065,
+    "base_octave": -10
+  },
+  "slow_scale": 1.0,
+  "states": [
+    "minecraft:tall_grass",
+    "minecraft:allium",
+    "minecraft:poppy",
+    "minecraft:azure_bluet",
+    "minecraft:dandelion",
+    "minecraft:cornflower",
+    "minecraft:oxeye_daisy",
+    "minecraft:short_grass",
+
+    "frejaware:white_orchid",
+    "frejaware:yellow_tulip",
+    "frejaware:white_hibiscus",
+    "frejaware:yellow_hibiscus",
+    "frejaware:white_allium",
+    "frejaware:pink_carnation",
+    "frejaware:white_carnation",
+    "frejaware:coral_carnation",
+    "frejaware:violet_carnation",
+    "frejaware:yellow_carnation",
+    "frejaware:pink_cornflower",
+    "frejaware:white_cornflower"
+  ],
+  "variety": [
+    1,
+    3
+  ]
+}

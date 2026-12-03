@@ -262,8 +262,6 @@ public class FCreativeTabs {
 						output.accept(FBlocks.SNOWBELL);
 
 						// OTHER FLOWERS
-						output.accept(FBlocks.WHITE_CACTUS_FLOWER);
-						output.accept(FBlocks.YELLOW_CACTUS_FLOWER);
 						output.accept(FBlocks.WHITE_ALLIUM);
 						output.accept(FBlocks.PINK_CARNATION);
 						output.accept(FBlocks.WHITE_CARNATION);
@@ -273,6 +271,9 @@ public class FCreativeTabs {
 						output.accept(FBlocks.PINK_CORNFLOWER);
 						output.accept(FBlocks.WHITE_CORNFLOWER);
 						output.accept(FBlocks.REGENERATION_ROSE);
+
+						output.accept(FBlocks.WHITE_CACTUS_FLOWER);
+						output.accept(FBlocks.YELLOW_CACTUS_FLOWER);
 
 						output.accept(FBlocks.BLUE_SUCCULENT);
 						output.accept(FBlocks.RED_SUCCULENT);
@@ -290,6 +291,8 @@ public class FCreativeTabs {
 
 						// NON FLOWER PLANTS
 						output.accept(FBlocks.ROUND_BUSH);
+						output.accept(FBlocks.SMALL_FERN);
+						output.accept(FBlocks.MEDIUM_GRASS);
 						output.accept(FBlocks.DRY_CACTUS);
 					})
 					.build();
